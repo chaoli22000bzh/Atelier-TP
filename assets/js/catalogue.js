@@ -7,7 +7,7 @@ async function json(url){return (await get(url)).json()}
 const icons={R1:"M7 3h10v4h3v14H4V7h3zM8 11h8M8 15h8",R2:"M3 4h18v13H3zM8 21h8M12 17v4",D1:"M4 3h12l4 4v14H4zM8 9h8M8 13h8",D3:"M4 4h16v16H4zM12 8v5M12 16h.01"};
 function card(p,m,base,pending){
  const blocked=pending.length>0;
- const a=el(blocked?"article":"a","carte");if(!blocked)a.href=new URL(m.entry,base).href;
+ const a=el(blocked?"article":"a","carte");if(!blocked){const preview=new URL("consulter.html",root);preview.searchParams.set("manifest",p.manifest);a.href=preview.href;}
  const body=el("div","contenu"),top=el("div","entete");
  top.append(el("span","code",m.id),el("span","version","V"+m.version));
  body.append(top,el("h3",null,m.title));

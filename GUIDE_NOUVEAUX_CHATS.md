@@ -26,7 +26,7 @@ Les styles d'accueil reprennent les principes visuels de portails-pedagogiques, 
 
 ## 6. Catalogue
 
-L'auteur transmet au responsable le chemin relatif du manifeste et une courte description facultative. Le responsable ajoute l'entrée dans catalogue.json. Le titre, code, famille, version et entrée proviennent de tp.json. Les erreurs sont affichées ; les modules, dépendances et capacités non résolus empêchent le lancement depuis le catalogue. Une carte visible ne constitue pas une validation pédagogique ou une autorisation d'exploitation. La visibilité ne protège pas les fichiers publics.
+L'auteur transmet au responsable le chemin relatif du manifeste et une courte description facultative. Le responsable ajoute l'entrée dans catalogue.json. Le titre, code, famille, version et entrée proviennent de tp.json. Les erreurs sont affichées ; les modules, dépendances et capacités non résolus empêchent le lancement depuis le catalogue. Une carte visible ne constitue pas une validation pédagogique ou une autorisation d'exploitation. La visibilité ne protège pas les fichiers publics. La consultation via les cartes utilise un cadre de navigation propre à l'atelier (consulter.html), qui conserve le lien de retour à l'accueil pendant la consultation et celle des annexes. Ne pas ajouter de lien physique vers l'accueil de l'atelier dans un paquet portable. Ce cadre est réservé à la consultation AT01-AT03 et ne fournit aucun service d'hôte.
 
 ## 7. Recette et livraison
 

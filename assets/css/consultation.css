@@ -1,0 +1,8 @@
+.consultation{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.barre-consultation{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--bord)}
+.retour{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;color:var(--accent);font-weight:bold;text-decoration:none;border-radius:6px}
+.retour:hover{text-decoration:underline}
+#paquet{flex:1;min-height:0;width:100%;border:0;background:var(--fond)}
+#paquet[hidden],#etat-consultation[hidden]{display:none}
+#etat-consultation{margin:12px;padding:12px}
+@media(max-width:719px){.barre-consultation{padding:5px 8px}.retour{font-size:14px}.barre-consultation .version{font-size:12px}}

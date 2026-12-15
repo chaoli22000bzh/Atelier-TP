@@ -1,6 +1,6 @@
 # Atelier-TP
 
-Atelier de conception et de recette des TP C². Version 1.0.0, socle AT01-AT03.
+Atelier de conception et de recette des TP C². Version 1.0.1, socle AT01-AT03.
 
 - [Accueil GitHub Pages](https://chaoli22000bzh.github.io/Atelier-TP/)
 - [Guide des nouveaux chats](GUIDE_NOUVEAUX_CHATS.md)
