@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Témoin R1</title><link rel="stylesheet" href="css/tp.css"></head>
+<body><main><header><p>R1-TEMOIN · V1.0.0</p><h1>Témoin de conception : relever une configuration</h1><p>Exercice fictif pour vérifier le paquet portable P2.</p></header>
+<p class="notice">Mode de consultation : la saisie est possible mais aucune sauvegarde, reprise ou remise n'est disponible dans ce témoin. Aucune donnée réelle.</p>
+<section><h2>Mission : observer une fiche technique</h2><h3>Activité : relever les informations</h3><p>Consultez la <a href="annexes/fiche.html">fiche technique fictive</a>, puis renseignez les éléments demandés.</p>
+<div>
+<label for="poste">Nom du poste</label><input id="poste" type="text" data-tp-field="observer/releve/poste">
+<label for="constat">Constat</label><textarea id="constat" rows="4" data-tp-field="observer/releve/constat"></textarea>
+<fieldset><legend>Type de liaison</legend><label><input type="radio" name="liaison" value="cuivre" data-tp-field="observer/releve/liaison"> Cuivre</label><label><input type="radio" name="liaison" value="wifi" data-tp-field="observer/releve/liaison"> Wi-Fi</label></fieldset>
+<fieldset><legend>Relevé effectué</legend><label><input type="radio" name="releve-effectue" value="true" data-tp-field="observer/releve/releve-effectue"> Oui</label><label><input type="radio" name="releve-effectue" value="false" data-tp-field="observer/releve/releve-effectue"> Non</label></fieldset>
+</div>
+</section></main></body></html>

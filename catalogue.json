@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "paquets": [
+    {
+      "manifest": "tp/R1/R1-TEMOIN/1.0.0/tp.json",
+      "description": "Témoin de navigation et de saisie P2. Pas de sauvegarde intégrée."
+    }
+  ]
+}

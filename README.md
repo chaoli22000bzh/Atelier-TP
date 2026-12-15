@@ -1,2 +1,12 @@
 # Atelier-TP
-Atelier de conception et de recette des TP C²
+
+Atelier de conception et de recette des TP C². Version 1.0.0, socle AT01-AT03.
+
+- [Accueil GitHub Pages](https://chaoli22000bzh.github.io/Atelier-TP/)
+- [Guide des nouveaux chats](GUIDE_NOUVEAUX_CHATS.md)
+- [Proposition d'architecture validée](PROPOSITION_ARCHITECTURE_ATELIER_TP_V1.md)
+- [Référentiel unique](https://github.com/chaoli22000bzh/C2/blob/main/docs/REFERENTIEL_UNIQUE_TP_C2.md)
+
+Le catalogue lit les manifestes P2. Le témoin R1 vérifie la présentation et la saisie HTML ; il ne sauvegarde ni ne remet de travail. AT04 (hôte) et AT05 (distribution R2D3) restent en attente. Aucun compte réel, corrigé, barème, note, donnée personnelle ni NAS.
+
+Contrôles structurels : npm test (Node 20+, aucune dépendance). Recette pédagogique par URL Pages. Les contrôles disponibles ne remplacent pas la recette complète prévue au référentiel.

@@ -1,0 +1,64 @@
+{
+  "format": "c2-tp",
+  "schemaVersion": 1,
+  "id": "R1-TEMOIN",
+  "version": "1.0.0",
+  "title": "Témoin de conception : relever une configuration",
+  "family": "R1",
+  "entry": "index.html",
+  "missions": [
+    {
+      "id": "observer",
+      "title": "Observer une fiche technique",
+      "activities": [
+        {
+          "id": "releve",
+          "title": "Relever les informations",
+          "resourceIds": [
+            "fiche"
+          ],
+          "fields": [
+            {
+              "id": "poste",
+              "type": "text",
+              "label": "Nom du poste"
+            },
+            {
+              "id": "constat",
+              "type": "textarea",
+              "label": "Constat"
+            },
+            {
+              "id": "liaison",
+              "type": "singleChoice",
+              "label": "Type de liaison",
+              "options": [
+                {
+                  "value": "cuivre",
+                  "label": "Cuivre"
+                },
+                {
+                  "value": "wifi",
+                  "label": "Wi-Fi"
+                }
+              ]
+            },
+            {
+              "id": "releve-effectue",
+              "type": "boolean",
+              "label": "Relevé effectué"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "fiche",
+      "path": "annexes/fiche.html",
+      "title": "Fiche technique fictive"
+    }
+  ],
+  "modules": []
+}

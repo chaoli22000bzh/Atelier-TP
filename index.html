@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier-TP | C²</title>
+<link rel="stylesheet" href="./assets/css/atelier.css">
+<script type="module" src="./assets/js/catalogue.js"></script>
+</head>
+<body>
+<header class="bandeau"><div class="identite"><span class="logo" aria-hidden="true">C²</span><div><h1>Atelier-TP</h1><p>Conception et recette des travaux pratiques</p></div></div></header>
+<main id="accueil">
+<div class="intro"><p>Choisissez une famille de TP pour consulter les paquets disponibles.</p><span class="mode">Atelier de recette</span></div>
+<nav class="rubriques" aria-label="Familles de TP">
+<a href="#R1" data-family="R1">R1</a><a href="#R2" data-family="R2">R2</a><a href="#D1" data-family="D1">D1</a><a href="#D3" data-family="D3">D3</a>
+</nav>
+<p class="notice">Données fictives uniquement. Cet atelier ne gère ni comptes élèves, ni copies réelles, ni évaluations.</p>
+<div id="etat" role="status" aria-live="polite">Chargement du catalogue…</div>
+<div id="catalogue"></div>
+<noscript><p>JavaScript est nécessaire pour lire le catalogue.</p></noscript>
+</main>
+<footer>Atelier-TP · V1.0.0 · Conception indépendante de C²</footer>
+</body>
+</html>
