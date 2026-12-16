@@ -22,7 +22,8 @@ async function start(){
  const status=document.querySelector("#etat"),target=document.querySelector("#catalogue");
  try{
  const entries=catalogueEntries(await json(new URL("catalogue.json",root)));
- const registry=entries.some(p=>p.launch==="at05")?await json(new URL("commun/distributions/catalogue-r2d3.json",root)):null;
+ let registry=null;
+ if(entries.some(p=>p.launch==="at05"))try{registry=await json(new URL("commun/distributions/catalogue-r2d3.json",root));}catch{/* seul le lancement technique est bloqué */}
  const grouped=new Map(families.map(f=>[f,[]]));let invalid=0,available=0,blocked=0;
  const results=await Promise.all(entries.map(async p=>{
   const family=p.manifest.split("/")[1];

@@ -22,7 +22,7 @@ La consultation historique du R1-TEMOIN reste inchangée. Le banc [AT04](recette
 
 ## 5. Composants communs
 
-Les styles d'accueil reprennent les principes visuels de portails-pedagogiques, sans dépendance d'exécution. Pour les composants pédagogiques, consulter le responsable Atelier-TP et attendre une version identifiée et validée ; ne pas les recopier individuellement ni modifier les moteurs. R2D3 sera fourni par sa distribution officielle après AT05. Un besoin de module ou d'hôte non disponible est signalé, pas contourné.
+Les styles d'accueil reprennent les principes visuels de portails-pedagogiques, sans dépendance d'exécution. Pour les composants pédagogiques, consulter le responsable Atelier-TP et attendre une version identifiée et validée ; ne pas les recopier individuellement ni modifier les moteurs. R2D3 V30.1.0 est épinglé par le registre commun. L’hôte de recette 1A utilise le pont officiel et le répertoire frère /R2D3/distribution/portails/30.1.0/ sur la même origine ; ne copier ni moteur ni pont dans les paquets. Un besoin de module ou d'hôte non disponible est signalé, pas contourné.
 
 ## 6. Catalogue
 
@@ -37,3 +37,8 @@ Remettre au responsable : code, version, chemin, branche, SHA, URL, tests effect
 ## 8. Interdictions
 
 Aucun compte réel, donnée personnelle, corrigé, réponse attendue réservée, grille, barème, note, évaluation, secret ou dépendance au NAS. Aucun contournement des droits R2D3. Aucun recours à Codex pour ce chantier. Les outils de recette ne gèrent que des données fictives. Ne jamais annoncer un contrôle non exécuté comme réussi.
+
+## 9. Candidat AT05 : conception des TP techniques 1A
+Déclarer `r2d3` version exacte `30.1.0`, un scénario JSON fonctionnel V2 exporté nativement, H1 API `1` et les seules capacités nécessaires. Le paquet conserve les consignes et les champs P2, sans import de moteur ou transport ni rôle administratif. Le responsable de l'hôte fixe l'acteur N1/N2 actif prévu au lancement. Les deux témoins utilisent la fixture officielle P01-P03, dérivée en deux scopes natifs, avec N1 pour R2 et ticket escaladé vers N2 pour D3. Les brouillons V1 restent les témoins historiques AT04. La génération n'écrase aucun paquet publié.
+Le bouton hôte enregistre les réponses, dépose le snapshot natif via le pont, attend l'acquittement fictif, puis finalise via submitWork. La présence d'un dépôt n'est pas une remise complète. Pas de saveModuleState 1B, de téléchargement, de restauration élève, ni de garantie sur les actions non déposées ; une génération déjà remise reste en lecture seule. Les références du dépôt et de la remise sont locales et fictives.
+Recette Windows mutualisée : depuis Atelier-TP/main, avec un checkout R2D3 propre au SHA de livraison 30d76a977fdcc6c2a80c34c214b693e53d09296a et Playwright Chromium installé dans R2D3, exécuter `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prevalidation-at05.ps1 -R2D3Path ..\\R2D3`. L'option `-Publier` ne pousse que les deux paquets générés et le catalogue après succès de toutes les étapes (aucune force). Le script vérifie les 238 fichiers Git, génère les parcs natifs, lance Node puis Chromium via un serveur local de même origine ; arrêt au premier échec. La recette humaine reste accessible à [recette AT05](recette/at05/). Ne pas déclarer un candidat recetté avant les résultats. NAS et sécurité serveur hors périmètre.
