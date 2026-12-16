@@ -10,3 +10,6 @@ Atelier de conception et de recette des TP C². Version 1.0.1, socle AT01-AT03.
 Le catalogue lit les manifestes P2. Le témoin R1 vérifie la présentation et la saisie HTML ; il ne sauvegarde ni ne remet de travail. AT04 (hôte) et AT05 (distribution R2D3) restent en attente. Aucun compte réel, corrigé, barème, note, donnée personnelle ni NAS.
 
 Contrôles structurels : npm test (Node 20+, aucune dépendance). Recette pédagogique par URL Pages. Les contrôles disponibles ne remplacent pas la recette complète prévue au référentiel.
+
+## AT04
+[Recette H1 fictive](https://chaoli22000bzh.github.io/Atelier-TP/recette/at04/). Six services via la façade officielle, persistance locale IndexedDB, aucun envoi C². Voir [rapport AT04](recette/RAPPORT_RECETTE_AT04.md). AT05 reste ouvert.
