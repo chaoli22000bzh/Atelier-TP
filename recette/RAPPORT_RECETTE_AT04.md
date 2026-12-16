@@ -37,7 +37,7 @@
 
 **25/25 réussis** dans l'environnement JavaScript de cette session, via la façade officielle et le même transport avec stockage mémoire transactionnel simulé. Les tests sont reproductibles par npm test (suite Node non exécutée sur checkout) ou bouton du banc. Le stockage IndexedDB réel, sa persistance après fermeture, la concurrence inter-onglets, le rendu et la liaison DOM du paquet ne sont pas prouvés par ces tests mémoire. La liaison DOM contrôle les références, types et groupes radio avant de poser les écouteurs ; elle préserve les valeurs saisies lors de la navigation vers l'annexe et retour. Ce dernier parcours reste à vérifier par Charles.
 
-## Recette humaine via Pages (à réaliser)
+## Plan initial de recette humaine via Pages (historique)
 1. Ouvrir le banc R1, génération 1 (ou nouvelle génération si déjà utilisée). Renseigner les quatre champs, choisir Non, enregistrer ; vérifier révision et JSON fictif. Laisser un champ vide ou non renseigné pour vérifier la distinction. Effacer explicitement un champ puis enregistrer.
 2. Fermer puis rouvrir le navigateur (même profil, non privé), ouvrir même TP/génération ; constater reprise exacte. Tester R2/D3 puis retour R1 : isolation.
 3. Deux onglets sur même TP/génération : ouvrir tous deux à la même révision, modifier/enregistrer dans le premier, tenter une modification dans le second ; constater CONFLICT, relire explicitement, dernière copie conservée.
@@ -54,3 +54,25 @@ Charles confirme les tests humains 1 (enregistrement R1), 2 (reprise après ferm
 Les trois appels confirm() de la recette sont remplacés par une modale HTML intégrée commune : remise, ouverture/reprise et relecture avec saisie non enregistrée. Le retour accueil utilise également cette modale. Annulation et Échap n'effectuent aucune opération. Aucun changement de transport H1, persistance, paquet pédagogique ou version des témoins.
 La fermeture/actualisation du navigateur ne peut pas afficher une modale HTML : l'ancienne alerte beforeunload est supprimée pour respecter l'interdiction des fenêtres natives, remplacée par un avertissement visible dès qu'une saisie reste non acquittée. Seules les écritures acquittées sont garanties après fermeture ; ce choix doit être vérifié par Charles.
 Contrôles structurels du correctif et syntaxe JavaScript réalisés ; rendu et interaction réels à vérifier via Pages, en particulier annulation puis confirmation de remise sur PC et smartphone. AT04 reste ouvert.
+
+## Bilan final de recette humaine (16 décembre 2026)
+Candidat applicatif : `0010cb143b0d9eaa9d20e1c0e081d71380ade828` ; validations de Charles, par étapes, via GitHub Pages.
+
+| Test | Résultat et preuve déclarée |
+| --- | --- |
+| 1 | Validé : saisie et enregistrement des quatre champs R1-TEMOIN. |
+| 2 | Validé : fermeture complète de Firefox, réouverture et reprise des réponses et de la révision. |
+| 3 | Validé : action fictive R2 puis retour R1, réponses et révision R1 inchangées. |
+| 4 | Validé : consultation de la preuve fictive de l'action R2. |
+| 5 | Validé après AT04-ERG-01 : modale intégrée, annulation puis confirmation de remise fictive D3 et désactivation de la remise. |
+| 6 | Validé : deux onglets à la révision 6, premier enregistrement à 7, second refusé ; message observé « CONFLICT : Révision obsolète. (révision 7) ». |
+| 7 | Validé : relecture du travail dans le deuxième onglet, récupération du dernier enregistrement et révision 7. |
+| 8 | Validé : bouton des contrôles AT04, 25/25 sans échec, en navigateur. |
+| 9 | Validé : lisibilité des champs, boutons et modale sur PC en mode clair. |
+| 10 | Validé : lisibilité et utilisation sur smartphone Firefox sombre, sans débordement horizontal. |
+
+**Bilan : 10/10 parcours humains et 25/25 contrôles automatisés via le banc.** La reprise locale réelle et le conflit inter-onglets sont désormais recettés ; les preuves mémoire et navigateur se complètent. La réserve ergonomique AT04-ERG-01 est levée sur le parcours de remise. Les données non acquittées ne sont pas garanties après fermeture : avertissement intégré, pas de boîte native.
+
+Limites : pas de validation humaine distincte de chaque cas absence/chaîne vide/suppression, des annexes avec saisie en cours, de la réouverture d'une remise D3, ni d'injection de panne IndexedDB réelle. Les cas de valeurs, rejouabilité et pannes sont couverts par les contrôles du transport en mémoire ; ne pas assimiler ces preuves à une recette serveur. La commande Node sur checkout n'a pas été exécutée. Les vérifications visuelles portent sur les configurations déclarées par Charles, pas sur tous les navigateurs.
+
+**Avis : favorable à la clôture d'AT04 par ChatGPT R2D3-TP-V01**, au périmètre des six services H1 fictifs et de la persistance locale de recette. AT05 reste ouvert pour la distribution officielle, les scénarios, rôles, traces et dépôts R2D3 réels ; le transport NAS et la sécurité C² restent hors périmètre. Aucun changement de code dans ce commit documentaire, aucun autre dépôt modifié, aucun Codex.
