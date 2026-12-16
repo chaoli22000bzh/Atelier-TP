@@ -1,0 +1,40 @@
+{
+  "format": "c2-tp",
+  "schemaVersion": 1,
+  "id": "R2-TEMOIN",
+  "version": "1.0.0",
+  "title": "Témoin technique : inventaire du parc",
+  "family": "R2",
+  "entry": "index.html",
+  "missions": [
+    {
+      "id": "intervenir",
+      "title": "Consulter le parc et relever les équipements",
+      "activities": [
+        {
+          "id": "parc",
+          "title": "Manipuler le parc",
+          "moduleIds": [
+            "parc"
+          ],
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "resources": [],
+  "modules": [
+    {
+      "id": "parc",
+      "type": "r2d3",
+      "version": null,
+      "scenario": "scenarios/parc-initial.json"
+    }
+  ],
+  "host": {
+    "apiVersion": "1",
+    "requiredCapabilities": [
+      "getContext"
+    ]
+  }
+}

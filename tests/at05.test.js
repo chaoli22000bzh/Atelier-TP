@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {exactVersion,resolveDistribution,prepareR2D3,createDistributionLoader} from "../commun/distributions/r2d3-loader.mjs";
+import {createReadOnlyTransport} from "../commun/hote/transport-recette.mjs";
+import {createTpHost} from "../commun/hote/ctp-host-h1.mjs";
+const registry=JSON.parse(readFileSync(new URL("../commun/distributions/catalogue-r2d3.json",import.meta.url),"utf8"));
+const fake={version:"99.0.0",type:"r2d3",sourceSha:"a".repeat(40),manifestSha256:"b".repeat(64),root:"commun/distributions/r2d3/99.0.0/fixture",entry:"index.mjs",kind:"module",approved:true};
+const manifest={id:"R2-TEST",family:"R2",version:"1.0.0",modules:[{id:"parc",type:"r2d3",version:"99.0.0",scenario:"scenarios/a.json"}]};
+const input={manifest,moduleId:"parc",packagePath:"tp/R2/R2-TEST/1.0.0",catalogue:{distributions:[fake]},readJson:async()=>({n:1})};
+test("exact version and refusal",()=>{assert.ok(exactVersion("30.0.0"));assert.ok(!exactVersion("^30.0.0"));assert.throws(()=>resolveDistribution(registry,"99.0.0"));assert.throws(()=>resolveDistribution(input.catalogue,"99.0.1"));assert.throws(()=>resolveDistribution({distributions:[fake,fake]},"99.0.0"));assert.throws(()=>resolveDistribution({distributions:[{...fake,approved:false}]},"99.0.0"))});
+test("isolated path and scenario",async()=>{await assert.rejects(prepareR2D3({...input,packagePath:"https://evil.test/"}));await assert.rejects(prepareR2D3({...input,manifest:{...manifest,modules:[{...manifest.modules[0],scenario:"../x.json"}]}}));const p=await prepareR2D3(input);assert.ok(p.scenarioPath.endsWith("/scenarios/a.json"));assert.ok(p.entryPath.endsWith("/fixture/index.mjs"))});
+test("one module import, distinct JSON objects",async()=>{let count=0;const load=createDistributionLoader(async()=>{count++;return {}});const p=await prepareR2D3(input);const [a,b]=await Promise.all([load(p),load(p)]);a.scenario.n=2;assert.equal(b.scenario.n,1);assert.equal(count,1)});
+test("H1 read-only fictitious transport",async()=>{const h=createTpHost({transport:createReadOnlyTransport({manifest,copyId:"recette-1"})});assert.equal(Object.keys(h).length,6);assert.deepEqual((await h.getContext()).data.capabilities,["getContext","loadWork"]);assert.deepEqual((await h.loadWork()).data.answers,{});const opts={expectedRevision:0,requestId:"12345678-1234-1234-1234-123456789abc"};for(const r of await Promise.all([h.saveAnswer("a/b/c",false,opts),h.saveModuleState("parc",{},opts),h.getEvidence("parc"),h.submitWork(opts)]))assert.equal(r.code,"UNAVAILABLE")});

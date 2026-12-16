@@ -1,0 +1,66 @@
+{
+  "initialUsers": {
+    "format": "r2d3-users",
+    "version": 1,
+    "nextId": 5,
+    "services": [
+      {
+        "id": "service-1",
+        "name": "Support"
+      }
+    ],
+    "users": [
+      {
+        "id": "user-2",
+        "firstName": "Technicien",
+        "lastName": "Recette N1",
+        "active": true,
+        "supportLevel": 1,
+        "serviceIds": [
+          "service-1"
+        ],
+        "assetIds": [],
+        "accountRefs": []
+      },
+      {
+        "id": "user-3",
+        "firstName": "Technicien",
+        "lastName": "Recette N2",
+        "active": true,
+        "supportLevel": 2,
+        "serviceIds": [
+          "service-1"
+        ],
+        "assetIds": [],
+        "accountRefs": []
+      },
+      {
+        "id": "user-4",
+        "firstName": "Demandeur",
+        "lastName": "Recette",
+        "active": true,
+        "supportLevel": 0,
+        "serviceIds": [],
+        "assetIds": [
+          "asset-1"
+        ],
+        "accountRefs": []
+      }
+    ]
+  },
+  "initialTickets": [
+    {
+      "payload": {
+        "title": "Accès au service réseau",
+        "description": "Le demandeur signale un problème d'accès au service.",
+        "requester": "user-4",
+        "asset": "asset-1",
+        "assignee": "user-2"
+      },
+      "context": {
+        "actorId": "user-2",
+        "provenance": "system"
+      }
+    }
+  ]
+}
