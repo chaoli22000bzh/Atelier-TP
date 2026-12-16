@@ -1,42 +1,35 @@
 import {createTpHost} from "../../commun/hote/ctp-host-h1.mjs";
 import {createRecipeTransport,createMemoryRecipeStore} from "../../commun/hote/transport-recette.mjs";
 import {createIndexedRecipeStore} from "../../commun/hote/stockage-recette.mjs";
+import {bindP2Fields} from "../../commun/hote/liaison-p2-recette.mjs";
 import {runAT04Checks} from "./controles.mjs";
 const $=id=>document.getElementById(id),root=new URL("../../",import.meta.url);
 const paths={R1:"tp/R1/R1-TEMOIN/1.0.0/tp.json",R2:"recette/at05/brouillons/R2-TEMOIN/tp.template.json",D3:"recette/at05/brouillons/D3-TEMOIN/tp.template.json"};
 const store=createIndexedRecipeStore();
 const manifests={};
-let current=null,busy=false,pendingOperation=null;
+let current=null,busy=false,pendingOperation=null,binding=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const opts=revision=>({expectedRevision:revision,requestId:crypto.randomUUID()});
 async function fetchManifest(f){if(!manifests[f]){const r=await fetch(new URL(paths[f],root),{redirect:"error",cache:"no-cache"});if(!r.ok)throw Error("Manifeste indisponible");manifests[f]=await r.json()}return manifests[f]}
 const msg=t=>$("message").textContent=t;
-function lock(on){busy=on;for(const id of ["ouvrir","sauver","relire","remettre","etat-module","preuve","temoin","generation"])$(id).disabled=on;for(const e of $("champs").querySelectorAll("input,textarea,button"))e.disabled=on;if(!on&&current){const done=!!current.work?.submission;$("sauver").disabled=done;$("remettre").disabled=done;$("etat-module").disabled=done;$("sauver").hidden=current.family!=="R1";for(const e of $("champs").querySelectorAll("input,textarea,button"))e.disabled=done;}}
+function lock(on){busy=on;binding?.disable(on||!!current?.work?.submission);for(const id of ["ouvrir","sauver","relire","remettre","etat-module","preuve","temoin","generation"])$(id).disabled=on;for(const e of $("champs").querySelectorAll("input,textarea,button"))e.disabled=on;if(!on&&current){const done=!!current.work?.submission;$("sauver").disabled=done;$("remettre").disabled=done;$("etat-module").disabled=done;$("sauver").hidden=current.family!=="R1";for(const e of $("champs").querySelectorAll("input,textarea,button"))e.disabled=done;}}
 async function perform(fn){if(busy)return;lock(true);try{await fn()}catch(e){msg("Erreur : "+e.message);$("statut").textContent="Erreur de recette : "+e.message;}finally{lock(false)}}
 function describe(x){return x.ok?"Acquittement fictif, révision "+x.revision:x.code+" : "+(x.message??"opération refusée")+(x.currentRevision===undefined?"":" (révision "+x.currentRevision+")")}
 function draw(){
  const {manifest,work,revision}=current;$("titre").textContent=manifest.id+" · V"+manifest.version;$("revision").textContent="Révision acquittée : "+revision+(work.submission?" · Remise fictive confirmée":" · Travail non remis");
  $("json").textContent=JSON.stringify(work,null,2);$("module").hidden=current.family==="R1";
- $("consigne").textContent=current.family==="R1"?"Les champs ci-dessous proviennent du manifeste R1-TEMOIN. Enregistrez avant de fermer. Un champ non touché reste absent.":"Brouillon AT05 : seul le transport H1 est simulé. La distribution R2D3 n'est pas chargée.";
- const container=$("champs");container.replaceChildren();current.dirty=new Map();
- for(const m of manifest.missions)for(const a of m.activities)for(const f of a.fields){
-  const key=[m.id,a.id,f.id].join("/"),value=work.answers[key],present=Object.hasOwn(work.answers,key),box=el("div");box.className="champ";const id="field-"+key.replaceAll("/","-");
-  const mark=v=>current.dirty.set(key,v);
-  if(f.type==="text"||f.type==="textarea"){
-   const label=el("label",f.label);label.htmlFor=id;const input=el(f.type==="text"?"input":"textarea");input.id=id;if(f.type==="text")input.type="text";else input.rows=3;input.value=present?value:"";input.setAttribute("data-tp-field",key);input.addEventListener("input",()=>mark(input.value));box.append(label,input);
-  }else{
-   const group=el("fieldset");group.append(el("legend",f.label));const options=f.type==="boolean"?[{label:"Oui",value:true},{label:"Non",value:false}]:f.options;
-   for(const option of options){const label=el("label"),radio=el("input");radio.type="radio";radio.name=id;radio.value=String(option.value);radio.checked=present&&value===option.value;radio.setAttribute("data-tp-field",key);radio.addEventListener("change",()=>{if(radio.checked)mark(option.value)});label.append(radio,document.createTextNode(option.label));group.append(label)}box.append(group);
-  }
-  const clear=el("button","Effacer la réponse (absente)");clear.className="effacer";clear.type="button";clear.onclick=()=>{for(const e of box.querySelectorAll("input,textarea"))if(e.type==="radio")e.checked=false;else e.value="";mark(null)};box.append(clear);container.append(box);
- }
+ $("consigne").textContent=current.family==="R1"?"Les champs sont ceux du TP original. Le banc ajoute la sauvegarde fictive ; enregistrez avant de fermer. Un champ non touché reste absent. Les annexes restent consultables.":"Brouillon AT05 : seul le transport H1 est simulé. La distribution R2D3 n'est pas chargée.";
+ current.dirty=new Map();
+ binding?.restore(work.answers,current.dirty);
+ binding?.disable(busy||!!work.submission);
+
 }
 async function reload(){const x=await current.host.loadWork();if(!x.ok)throw Error(describe(x));current.revision=x.revision;current.work=x.data;draw();}
 async function open(){
  if((current?.dirty.size||pendingOperation)&&!confirm("Des modifications ou opérations non confirmées existent. Relire le dernier travail enregistré ?"))return;
  const family=$("temoin").value,generation=Number($("generation").value);if(!Number.isInteger(generation)||generation<1||generation>9999)throw Error("Génération invalide.");
  const manifest=await fetchManifest(family);const a=createRecipeTransport({manifest,store,generation,simulateModules:family!=="R1",requireDeposit:family==="D3"});const host=createTpHost({transport:a.transport});const ctx=await host.getContext();if(!ctx.ok)throw Error(describe(ctx));
- const work=await host.loadWork();if(!work.ok)throw Error(describe(work));pendingOperation=null;current={family,manifest,host,depositMock:a.depositMock,revision:work.revision,work:work.data,dirty:new Map()};$("travail").hidden=false;$("statut").textContent="Contexte fictif ouvert : "+manifest.id+", génération "+generation;const original=$("original");original.replaceChildren();
+ const work=await host.loadWork();if(!work.ok)throw Error(describe(work));pendingOperation=null;current={family,manifest,host,depositMock:a.depositMock,revision:work.revision,work:work.data,dirty:new Map()};$("travail").hidden=false;$("statut").textContent="Contexte fictif ouvert : "+manifest.id+", génération "+generation;binding?.destroy();binding=null;$("preuves").textContent="";const original=$("original");original.replaceChildren();const frame=$("tp-original");frame.hidden=family!=="R1";frame.onload=null;if(family==="R1"){const entry=new URL(paths.R1.replace(/[^/]+$/,"index.html"),root);frame.onload=()=>{binding?.destroy();binding=null;try{if(current?.family!=="R1"||frame.contentWindow.location.href!==entry.href)return;binding=bindP2Fields({doc:frame.contentDocument,manifest:current.manifest,onChange:(ref,value)=>current.dirty.set(ref,value)});binding.restore(current.work.answers,current.dirty);binding.disable(busy||!!current.work.submission);const note=frame.contentDocument.querySelector(".notice");if(note)note.textContent="Recette H1 fictive : utilisez les commandes de sauvegarde du banc sous ce TP. Aucune donnée réelle.";}catch(e){msg("Liaison P2 indisponible : "+e.message);}};frame.src=entry.href;}else{frame.removeAttribute("src");}
  const link=el("a",family==="R1"?"Consulter le TP et son annexe d'origine (nouvel onglet)":"Consulter le brouillon technique AT05 (nouvel onglet)");link.href=new URL(paths[family].replace(/[^/]+$/,"index.html"),root).href;link.target="_blank";link.rel="noopener";original.append(link);
  draw();msg("Dernier travail local chargé.");
 }

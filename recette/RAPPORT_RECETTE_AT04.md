@@ -5,7 +5,7 @@
 ## Livraison
 - Façade H1 officielle non modifiée ; six signatures. Transport fictif avec IndexedDB transactionnel, stockage séparé par TP, version, copie, génération et mode de simulation. Acquittement après commit. Pas de compte réel, NAS, note ou évaluation.
 - Quatre types de réponses, null suppression, distinction absence/chaîne vide/false, travaux partiels, révisions et conflits, registre de requêtes durable, refus typés, rejeu après perte d'acquittement. Les états et preuves de module sont explicitement fictifs. D3 : dépôt interne fictif préalable distinct de saveModuleState ; aucune septième méthode publique.
-- Banc distinct [GitHub Pages](https://chaoli22000bzh.github.io/Atelier-TP/recette/at04/) : champs générés depuis le manifeste publié R1-TEMOIN, lien vers le TP et son annexe originaux, brouillons R2/D3 réutilisés pour la simulation. Les paquets et la consultation historique sont inchangés. Le banc n'est pas encore un adaptateur de liaison DOM dans le TP lui-même.
+- Banc distinct [GitHub Pages](https://chaoli22000bzh.github.io/Atelier-TP/recette/at04/) : champs HTML du paquet original R1-TEMOIN dans un iframe de recette, liaison générique par data-tp-field et manifeste, annexe originale, brouillons R2/D3 réutilisés pour la simulation. Les paquets et la consultation historique sont inchangés. L'adaptateur commun est injecté uniquement dans le document chargé par le banc (écouteurs, restauration, boutons d'effacement), sans modifier le paquet.
 - Guide actualisé. Choix de recette : enregistrement explicite des réponses modifiées, remise fictive verrouillant la génération, nouvelle génération pour recommencer, stockage limité au navigateur. Les limites de taille et nombre de requêtes sont propres au banc. Aucune donnée réelle ne doit être saisie. 
 
 ## Contrôles effectivement réalisés
@@ -35,7 +35,7 @@
 - 24 dépôt conservé si finalisation échoue : réussi
 - 25 contexte fictif obligatoire : réussi
 
-**25/25 réussis** dans l'environnement JavaScript de cette session, via la façade officielle et le même transport avec stockage mémoire transactionnel simulé. Les tests sont reproductibles par npm test (suite Node non exécutée sur checkout) ou bouton du banc. Le stockage IndexedDB réel, sa persistance après fermeture, la concurrence inter-onglets, le rendu et la liaison DOM du paquet ne sont pas prouvés par ces tests mémoire.
+**25/25 réussis** dans l'environnement JavaScript de cette session, via la façade officielle et le même transport avec stockage mémoire transactionnel simulé. Les tests sont reproductibles par npm test (suite Node non exécutée sur checkout) ou bouton du banc. Le stockage IndexedDB réel, sa persistance après fermeture, la concurrence inter-onglets, le rendu et la liaison DOM du paquet ne sont pas prouvés par ces tests mémoire. La liaison DOM contrôle les références, types et groupes radio avant de poser les écouteurs ; elle préserve les valeurs saisies lors de la navigation vers l'annexe et retour. Ce dernier parcours reste à vérifier par Charles.
 
 ## Recette humaine via Pages (à réaliser)
 1. Ouvrir le banc R1, génération 1 (ou nouvelle génération si déjà utilisée). Renseigner les quatre champs, choisir Non, enregistrer ; vérifier révision et JSON fictif. Laisser un champ vide ou non renseigné pour vérifier la distinction. Effacer explicitement un champ puis enregistrer.
@@ -47,4 +47,4 @@ Les tests de panne de stockage, perte d'acquittement et rejeu sont automatisés 
 
 ## Dépendances et avis
 AT05 : résolution officielle, lancement et liaison du module R2D3, scénario natif, véritables rôles N1/N2, preuves natives, snapshot pédagogique 1A. C² : authentification, dépôt et acquittement NAS réels, sécurité, transactions serveur. Aucune de ces fonctions n'est annoncée opérationnelle.
-AT04 : développements du banc et du transport terminés, clôture soumise au coordinateur après recette humaine et vérification IndexedDB réelle ; liaison générique du DOM original reste à recetter/compléter, distincte du rendu depuis manifeste. Aucun Codex, aucun autre dépôt modifié.
+AT04 : développements du banc et du transport terminés, clôture soumise au coordinateur après recette humaine et vérification IndexedDB réelle ; liaison générique du DOM original livrée mais reste à recetter dans le navigateur. Aucun Codex, aucun autre dépôt modifié.
