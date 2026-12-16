@@ -1,0 +1,2028 @@
+{
+  "format": "r2d3-functional-state",
+  "version": 2,
+  "scope": {
+    "studentId": "autonome",
+    "tpId": "r2-temoin"
+  },
+  "serviceDefinitions": {
+    "identity": {
+      "scenario": {
+        "format": "identity-access-scenario",
+        "schemaVersion": 1,
+        "state": {
+          "format": "identity-access-state",
+          "schemaVersion": 1,
+          "revision": 0,
+          "nextIds": {
+            "account": 6,
+            "group": 4,
+            "folder": 3,
+            "file": 1,
+            "share": 1,
+            "session": 1,
+            "profile": 1,
+            "driveRule": 1,
+            "ou": 1
+          },
+          "domain": {
+            "id": "domain-1",
+            "dnsName": "ad.cybernet.example",
+            "shortName": "CYBERNET",
+            "controllerAssetIds": [
+              "asset-5",
+              "asset-6"
+            ]
+          },
+          "machineMemberships": [
+            {
+              "machineId": "asset-2",
+              "joined": true,
+              "ouId": "ou-1"
+            },
+            {
+              "machineId": "asset-3",
+              "joined": true,
+              "ouId": "ou-1"
+            },
+            {
+              "machineId": "asset-4",
+              "joined": true,
+              "ouId": "ou-1"
+            },
+            {
+              "machineId": "asset-5",
+              "joined": true,
+              "ouId": null
+            },
+            {
+              "machineId": "asset-6",
+              "joined": true,
+              "ouId": null
+            }
+          ],
+          "organizationalUnits": [
+            {
+              "id": "ou-1",
+              "name": "Postes et services",
+              "parentId": null
+            }
+          ],
+          "accounts": [
+            {
+              "id": "account-1",
+              "kind": "domain",
+              "ownerId": "domain-1",
+              "login": "admin",
+              "displayName": "Administrateur fictif",
+              "enabled": true,
+              "locked": false,
+              "credentialRevision": 0,
+              "ouId": null
+            },
+            {
+              "id": "account-2",
+              "kind": "domain",
+              "ownerId": "domain-1",
+              "login": "julie",
+              "displayName": "Julie Martin",
+              "enabled": true,
+              "locked": false,
+              "credentialRevision": 0,
+              "ouId": null
+            },
+            {
+              "id": "account-3",
+              "kind": "local",
+              "ownerId": "asset-2",
+              "login": "Administrateur",
+              "displayName": "Administrateur local du poste PC01",
+              "enabled": true,
+              "locked": false,
+              "credentialRevision": 0,
+              "ouId": null
+            },
+            {
+              "id": "account-4",
+              "kind": "local",
+              "ownerId": "asset-3",
+              "login": "Administrateur",
+              "displayName": "Administrateur local du poste PC02",
+              "enabled": true,
+              "locked": false,
+              "credentialRevision": 0,
+              "ouId": null
+            },
+            {
+              "id": "account-5",
+              "kind": "local",
+              "ownerId": "asset-4",
+              "login": "Administrateur",
+              "displayName": "Administrateur local du serveur de fichiers",
+              "enabled": true,
+              "locked": false,
+              "credentialRevision": 0,
+              "ouId": null
+            },
+            {
+              "id": "account-6",
+              "kind": "domain",
+              "ownerId": "domain-1",
+              "login": "technicien",
+              "displayName": "Technicien fictif",
+              "enabled": true,
+              "locked": false,
+              "credentialRevision": 1,
+              "ouId": null
+            }
+          ],
+          "groups": [
+            {
+              "id": "group-1",
+              "kind": "domain-global",
+              "ownerId": "domain-1",
+              "name": "GG_Comptabilite",
+              "ouId": null
+            },
+            {
+              "id": "group-2",
+              "kind": "domain-local",
+              "ownerId": "domain-1",
+              "name": "DL_Comptabilite_Modification",
+              "ouId": null
+            },
+            {
+              "id": "group-3",
+              "kind": "machine-local",
+              "ownerId": "asset-2",
+              "name": "Support_Local",
+              "ouId": null
+            },
+            {
+              "id": "group-4",
+              "kind": "machine-local",
+              "ownerId": "asset-4",
+              "name": "Utilisateurs du Bureau à distance",
+              "ouId": null
+            }
+          ],
+          "groupMemberships": [
+            {
+              "groupId": "group-1",
+              "memberType": "account",
+              "memberId": "account-2"
+            },
+            {
+              "groupId": "group-2",
+              "memberType": "group",
+              "memberId": "group-1"
+            },
+            {
+              "groupId": "group-3",
+              "memberType": "account",
+              "memberId": "account-3"
+            },
+            {
+              "groupId": "group-4",
+              "memberType": "account",
+              "memberId": "account-6"
+            },
+            {
+              "groupId": "group-4",
+              "memberType": "account",
+              "memberId": "account-5"
+            }
+          ],
+          "administratorAssignments": [
+            {
+              "principalId": "account-1",
+              "scope": "domain"
+            },
+            {
+              "principalId": "account-3",
+              "scope": "machine",
+              "machineId": "asset-2"
+            },
+            {
+              "principalId": "account-5",
+              "scope": "machine",
+              "machineId": "asset-4"
+            }
+          ],
+          "folders": [
+            {
+              "id": "folder-1",
+              "machineId": "asset-4",
+              "parentId": null,
+              "name": "DossiersEntreprise",
+              "inheritanceEnabled": true,
+              "acl": [
+                {
+                  "principalId": "account-1",
+                  "level": "admin",
+                  "inheritable": true
+                },
+                {
+                  "principalId": "group-2",
+                  "level": "read",
+                  "inheritable": true
+                }
+              ]
+            },
+            {
+              "id": "folder-2",
+              "machineId": "asset-4",
+              "parentId": "folder-1",
+              "name": "Comptabilite",
+              "inheritanceEnabled": true,
+              "acl": [
+                {
+                  "principalId": "group-2",
+                  "level": "write",
+                  "inheritable": true
+                }
+              ]
+            },
+            {
+              "id": "folder-3",
+              "machineId": "asset-2",
+              "parentId": null,
+              "name": "Travail",
+              "inheritanceEnabled": true,
+              "acl": [
+                {
+                  "principalId": "account-3",
+                  "level": "admin",
+                  "inheritable": true
+                }
+              ]
+            }
+          ],
+          "files": [
+            {
+              "id": "file-1",
+              "folderId": "folder-2",
+              "name": "Budget.txt",
+              "content": "Budget fictif CyberNet"
+            }
+          ],
+          "shares": [
+            {
+              "id": "share-1",
+              "machineId": "asset-4",
+              "folderId": "folder-2",
+              "name": "Comptabilite",
+              "acl": [
+                {
+                  "principalId": "group-2",
+                  "level": "write",
+                  "inheritable": false
+                },
+                {
+                  "principalId": "account-1",
+                  "level": "admin",
+                  "inheritable": false
+                }
+              ]
+            }
+          ],
+          "sessions": [
+            {
+              "id": "session-1",
+              "machineId": "asset-2",
+              "accountId": "account-2",
+              "kind": "domain",
+              "active": true,
+              "profileId": "profile-1",
+              "mappedDrives": []
+            }
+          ],
+          "profiles": [
+            {
+              "id": "profile-1",
+              "machineId": "asset-2",
+              "accountId": "account-2"
+            }
+          ],
+          "driveMappingRules": [
+            {
+              "id": "driveRule-1",
+              "principalId": "group-1",
+              "shareId": "share-1",
+              "letter": "S"
+            }
+          ]
+        }
+      },
+      "machines": [
+        {
+          "assetId": "asset-2",
+          "portId": "port-6",
+          "kind": "computer"
+        },
+        {
+          "assetId": "asset-3",
+          "portId": "port-7",
+          "kind": "computer"
+        },
+        {
+          "assetId": "asset-4",
+          "portId": "port-8",
+          "kind": "server"
+        },
+        {
+          "assetId": "asset-5",
+          "portId": "port-9",
+          "kind": "server"
+        },
+        {
+          "assetId": "asset-6",
+          "portId": "port-10",
+          "kind": "server"
+        }
+      ],
+      "servers": {
+        "SRV-FICHIERS": "asset-4"
+      },
+      "scanPaths": {}
+    }
+  },
+  "assembly": {
+    "format": "r2d3-assembly-state",
+    "schemaVersion": 6,
+    "scenarioId": "acces-distant-v27",
+    "scenarioVersion": "1.0.0",
+    "revision": 3,
+    "modules": {
+      "registry": {
+        "revision": 45,
+        "nextProfile": 3,
+        "nextAsset": 7,
+        "nextPortGroup": 3,
+        "nextPort": 11,
+        "nextCable": 6,
+        "cables": [
+          {
+            "id": "cable-1",
+            "connectors": [
+              "rj45-male",
+              "rj45-male"
+            ],
+            "ends": [
+              {
+                "portId": "port-6"
+              },
+              {
+                "portId": "port-1"
+              }
+            ]
+          },
+          {
+            "id": "cable-2",
+            "connectors": [
+              "rj45-male",
+              "rj45-male"
+            ],
+            "ends": [
+              {
+                "portId": "port-7"
+              },
+              {
+                "portId": "port-2"
+              }
+            ]
+          },
+          {
+            "id": "cable-3",
+            "connectors": [
+              "rj45-male",
+              "rj45-male"
+            ],
+            "ends": [
+              {
+                "portId": "port-8"
+              },
+              {
+                "portId": "port-3"
+              }
+            ]
+          },
+          {
+            "id": "cable-4",
+            "connectors": [
+              "rj45-male",
+              "rj45-male"
+            ],
+            "ends": [
+              {
+                "portId": "port-9"
+              },
+              {
+                "portId": "port-4"
+              }
+            ]
+          },
+          {
+            "id": "cable-5",
+            "connectors": [
+              "rj45-male",
+              "rj45-male"
+            ],
+            "ends": [
+              {
+                "portId": "port-10"
+              },
+              {
+                "portId": "port-5"
+              }
+            ]
+          }
+        ],
+        "nextInfrastructure": 1,
+        "nextInfrastructurePort": 1,
+        "wallOutlets": [],
+        "panels": [],
+        "places": [],
+        "nextPlace": 1,
+        "profiles": [
+          {
+            "id": "profile-1",
+            "name": "Ordinateur",
+            "fields": [
+              {
+                "key": "type_ordinateur",
+                "label": "Type d'ordinateur",
+                "type": "select",
+                "unit": "",
+                "options": [
+                  "PC fixe",
+                  "Serveur",
+                  "Smartphone",
+                  "PC portable",
+                  "Tout-en-un",
+                  "Tablette"
+                ]
+              },
+              {
+                "key": "processeur_marque",
+                "label": "Marque du processeur",
+                "type": "text",
+                "unit": ""
+              },
+              {
+                "key": "processeur_modele",
+                "label": "Modèle du processeur",
+                "type": "text",
+                "unit": ""
+              },
+              {
+                "key": "ram_go",
+                "label": "Mémoire RAM",
+                "type": "number",
+                "unit": "Go"
+              },
+              {
+                "key": "stockage_go",
+                "label": "Capacité de stockage",
+                "type": "number",
+                "unit": "Go"
+              },
+              {
+                "key": "systeme_exploitation",
+                "label": "Système d'exploitation",
+                "type": "text",
+                "unit": ""
+              },
+              {
+                "key": "version_os",
+                "label": "Version",
+                "type": "text",
+                "unit": ""
+              }
+            ],
+            "portGroups": [
+              {
+                "id": "portgroup-1",
+                "type": "ethernet-rj45",
+                "prefix": "LAN",
+                "start": 1,
+                "count": 1,
+                "digits": 2
+              }
+            ],
+            "networkCapabilities": [],
+            "poe": false,
+            "processorInventory": true
+          },
+          {
+            "id": "profile-2",
+            "name": "Switch L2",
+            "fields": [],
+            "portGroups": [
+              {
+                "id": "portgroup-2",
+                "type": "ethernet-rj45",
+                "prefix": "GE",
+                "start": 1,
+                "count": 5,
+                "digits": 2
+              }
+            ],
+            "networkCapabilities": [
+              "ethernet-switching",
+              "vlan"
+            ],
+            "poe": false
+          }
+        ],
+        "assets": [
+          {
+            "id": "asset-1",
+            "profileId": "profile-2",
+            "name": "SW01",
+            "manufacturer": "",
+            "model": "",
+            "serialNumber": "",
+            "status": "En service",
+            "location": "",
+            "placeId": null,
+            "reservable": false,
+            "values": {},
+            "ports": [
+              {
+                "id": "port-1",
+                "groupId": "portgroup-2",
+                "name": "GE01",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-1"
+                ],
+                "macAddress": "02-00-03-BC-98-32"
+              },
+              {
+                "id": "port-2",
+                "groupId": "portgroup-2",
+                "name": "GE02",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-2"
+                ],
+                "macAddress": "02-00-03-41-5E-5B"
+              },
+              {
+                "id": "port-3",
+                "groupId": "portgroup-2",
+                "name": "GE03",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-3"
+                ],
+                "macAddress": "02-00-03-93-E8-6C"
+              },
+              {
+                "id": "port-4",
+                "groupId": "portgroup-2",
+                "name": "GE04",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-4"
+                ],
+                "macAddress": "02-00-03-7A-EA-6D"
+              },
+              {
+                "id": "port-5",
+                "groupId": "portgroup-2",
+                "name": "GE05",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-5"
+                ],
+                "macAddress": "02-00-03-F5-29-86"
+              }
+            ],
+            "networkCapabilities": [
+              "ethernet-switching",
+              "vlan"
+            ],
+            "poe": false,
+            "vlanConfig": {
+              "assetId": "asset-1",
+              "vlans": [
+                {
+                  "id": "vlan-1",
+                  "number": 1,
+                  "name": "Défaut"
+                }
+              ],
+              "nextVlanId": 2,
+              "ports": {
+                "port-1": {
+                  "mode": "access",
+                  "vlanId": "vlan-1"
+                },
+                "port-2": {
+                  "mode": "access",
+                  "vlanId": "vlan-1"
+                },
+                "port-3": {
+                  "mode": "access",
+                  "vlanId": "vlan-1"
+                },
+                "port-4": {
+                  "mode": "access",
+                  "vlanId": "vlan-1"
+                },
+                "port-5": {
+                  "mode": "access",
+                  "vlanId": "vlan-1"
+                }
+              }
+            },
+            "managementConfig": {
+              "assetId": "asset-1",
+              "mode": "dhcp",
+              "address": null,
+              "prefix": null,
+              "gateway": null,
+              "dns": [],
+              "lease": null
+            },
+            "managementMacAddress": "02-00-03-47-EA-7C"
+          },
+          {
+            "id": "asset-2",
+            "profileId": "profile-1",
+            "name": "PC01",
+            "manufacturer": "",
+            "model": "",
+            "serialNumber": "",
+            "status": "En service",
+            "location": "",
+            "placeId": null,
+            "reservable": false,
+            "values": {
+              "type_ordinateur": "PC fixe",
+              "processeur_marque": null,
+              "processeur_modele": null,
+              "ram_go": null,
+              "stockage_go": null,
+              "systeme_exploitation": null,
+              "version_os": null
+            },
+            "ports": [
+              {
+                "id": "port-6",
+                "groupId": "portgroup-1",
+                "name": "LAN01",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-1"
+                ],
+                "macAddress": "02-00-03-0D-9B-BC"
+              }
+            ],
+            "networkCapabilities": [],
+            "poe": false,
+            "processors": [],
+            "ramModules": [],
+            "disks": [],
+            "interfaceIpv4": {
+              "port-6": {
+                "mode": "static",
+                "status": "connected",
+                "address": "192.168.10.20",
+                "prefix": 24,
+                "gateway": null,
+                "dns": []
+              }
+            }
+          },
+          {
+            "id": "asset-3",
+            "profileId": "profile-1",
+            "name": "PC02",
+            "manufacturer": "",
+            "model": "",
+            "serialNumber": "",
+            "status": "En service",
+            "location": "",
+            "placeId": null,
+            "reservable": false,
+            "values": {
+              "type_ordinateur": "PC fixe",
+              "processeur_marque": null,
+              "processeur_modele": null,
+              "ram_go": null,
+              "stockage_go": null,
+              "systeme_exploitation": null,
+              "version_os": null
+            },
+            "ports": [
+              {
+                "id": "port-7",
+                "groupId": "portgroup-1",
+                "name": "LAN01",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-2"
+                ],
+                "macAddress": "02-00-03-BB-F6-96"
+              }
+            ],
+            "networkCapabilities": [],
+            "poe": false,
+            "processors": [],
+            "ramModules": [],
+            "disks": [],
+            "interfaceIpv4": {
+              "port-7": {
+                "mode": "static",
+                "status": "connected",
+                "address": "192.168.10.21",
+                "prefix": 24,
+                "gateway": null,
+                "dns": []
+              }
+            }
+          },
+          {
+            "id": "asset-4",
+            "profileId": "profile-1",
+            "name": "SRV-FICHIERS",
+            "manufacturer": "",
+            "model": "",
+            "serialNumber": "",
+            "status": "En service",
+            "location": "",
+            "placeId": null,
+            "reservable": false,
+            "values": {
+              "type_ordinateur": "Serveur",
+              "processeur_marque": null,
+              "processeur_modele": null,
+              "ram_go": null,
+              "stockage_go": null,
+              "systeme_exploitation": null,
+              "version_os": null
+            },
+            "ports": [
+              {
+                "id": "port-8",
+                "groupId": "portgroup-1",
+                "name": "LAN01",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-3"
+                ],
+                "macAddress": "02-00-03-33-A1-D0"
+              }
+            ],
+            "networkCapabilities": [],
+            "poe": false,
+            "processors": [],
+            "ramModules": [],
+            "disks": [],
+            "interfaceIpv4": {
+              "port-8": {
+                "mode": "static",
+                "status": "connected",
+                "address": "192.168.10.22",
+                "prefix": 24,
+                "gateway": null,
+                "dns": []
+              }
+            }
+          },
+          {
+            "id": "asset-5",
+            "profileId": "profile-1",
+            "name": "DC01",
+            "manufacturer": "",
+            "model": "",
+            "serialNumber": "",
+            "status": "En service",
+            "location": "",
+            "placeId": null,
+            "reservable": false,
+            "values": {
+              "type_ordinateur": "Serveur",
+              "processeur_marque": null,
+              "processeur_modele": null,
+              "ram_go": null,
+              "stockage_go": null,
+              "systeme_exploitation": null,
+              "version_os": null
+            },
+            "ports": [
+              {
+                "id": "port-9",
+                "groupId": "portgroup-1",
+                "name": "LAN01",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-4"
+                ],
+                "macAddress": "02-00-03-A6-03-AE"
+              }
+            ],
+            "networkCapabilities": [],
+            "poe": false,
+            "processors": [],
+            "ramModules": [],
+            "disks": [],
+            "interfaceIpv4": {
+              "port-9": {
+                "mode": "static",
+                "status": "connected",
+                "address": "192.168.10.23",
+                "prefix": 24,
+                "gateway": null,
+                "dns": []
+              }
+            }
+          },
+          {
+            "id": "asset-6",
+            "profileId": "profile-1",
+            "name": "DC02",
+            "manufacturer": "",
+            "model": "",
+            "serialNumber": "",
+            "status": "En service",
+            "location": "",
+            "placeId": null,
+            "reservable": false,
+            "values": {
+              "type_ordinateur": "Serveur",
+              "processeur_marque": null,
+              "processeur_modele": null,
+              "ram_go": null,
+              "stockage_go": null,
+              "systeme_exploitation": null,
+              "version_os": null
+            },
+            "ports": [
+              {
+                "id": "port-10",
+                "groupId": "portgroup-1",
+                "name": "LAN01",
+                "type": "ethernet-rj45",
+                "medium": "ethernet",
+                "connector": "RJ45",
+                "origin": "integrated",
+                "connectedCableIds": [
+                  "cable-5"
+                ],
+                "macAddress": "02-00-03-0C-F2-F1"
+              }
+            ],
+            "networkCapabilities": [],
+            "poe": false,
+            "processors": [],
+            "ramModules": [],
+            "disks": [],
+            "interfaceIpv4": {
+              "port-10": {
+                "mode": "static",
+                "status": "connected",
+                "address": "192.168.10.24",
+                "prefix": 24,
+                "gateway": null,
+                "dns": []
+              }
+            }
+          }
+        ],
+        "warrantyTypes": [
+          {
+            "id": "warranty-1",
+            "name": "Retour atelier vendeur"
+          },
+          {
+            "id": "warranty-2",
+            "name": "Retour atelier constructeur"
+          },
+          {
+            "id": "warranty-3",
+            "name": "Sur site J+1"
+          },
+          {
+            "id": "warranty-4",
+            "name": "Sur site 4 h (5j/7)"
+          },
+          {
+            "id": "warranty-5",
+            "name": "Sur site 4 h (7j/7)"
+          },
+          {
+            "id": "warranty-6",
+            "name": "Sur site 24h/24, 7j/7"
+          },
+          {
+            "id": "warranty-7",
+            "name": "Extension de garantie"
+          },
+          {
+            "id": "warranty-8",
+            "name": "Sans garantie"
+          }
+        ],
+        "nextWarrantyType": 9,
+        "detachedDisks": [],
+        "raids": [],
+        "nextRaid": 1,
+        "storageLayout": {
+          "version": 1,
+          "nextId": 1,
+          "volumes": []
+        },
+        "volumeReaders": [],
+        "volumeFiles": []
+      },
+      "network": {
+        "format": "r2d3-state",
+        "schemaVersion": 1,
+        "scenario": {
+          "scenarioId": "acces-distant-v27/network",
+          "scenarioVersion": "1.0.0"
+        },
+        "revision": 3,
+        "objectsById": {
+          "asset-1/interface/management": {
+            "id": "asset-1/interface/management",
+            "assetId": "asset-1",
+            "kind": "network-interface",
+            "name": "SW01 / Gestion",
+            "ports": [
+              {
+                "id": "asset-1/management-port",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-47-EA-7C",
+              "ipv4": {
+                "mode": "dhcp",
+                "address": null,
+                "prefix": null,
+                "lease": null,
+                "interfaceId": "asset-1/management-port"
+              },
+              "networkOptions": {
+                "gateway": null,
+                "dns": []
+              }
+            }
+          },
+          "asset-1/interface/port-1": {
+            "id": "asset-1/interface/port-1",
+            "assetId": "asset-1",
+            "kind": "network-interface",
+            "name": "SW01 / GE01",
+            "ports": [
+              {
+                "id": "port-1",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-BC-98-32"
+            }
+          },
+          "asset-1/interface/port-2": {
+            "id": "asset-1/interface/port-2",
+            "assetId": "asset-1",
+            "kind": "network-interface",
+            "name": "SW01 / GE02",
+            "ports": [
+              {
+                "id": "port-2",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-41-5E-5B"
+            }
+          },
+          "asset-1/interface/port-3": {
+            "id": "asset-1/interface/port-3",
+            "assetId": "asset-1",
+            "kind": "network-interface",
+            "name": "SW01 / GE03",
+            "ports": [
+              {
+                "id": "port-3",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-93-E8-6C"
+            }
+          },
+          "asset-1/interface/port-4": {
+            "id": "asset-1/interface/port-4",
+            "assetId": "asset-1",
+            "kind": "network-interface",
+            "name": "SW01 / GE04",
+            "ports": [
+              {
+                "id": "port-4",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-7A-EA-6D"
+            }
+          },
+          "asset-1/interface/port-5": {
+            "id": "asset-1/interface/port-5",
+            "assetId": "asset-1",
+            "kind": "network-interface",
+            "name": "SW01 / GE05",
+            "ports": [
+              {
+                "id": "port-5",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-F5-29-86"
+            }
+          },
+          "asset-2/interface/port-6": {
+            "id": "asset-2/interface/port-6",
+            "assetId": "asset-2",
+            "kind": "network-interface",
+            "name": "PC01 / LAN01",
+            "ports": [
+              {
+                "id": "port-6",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-0D-9B-BC",
+              "ipv4": {
+                "mode": "static",
+                "address": "192.168.10.20",
+                "prefix": 24,
+                "interfaceId": "port-6"
+              },
+              "networkOptions": {
+                "gateway": null,
+                "dns": []
+              }
+            }
+          },
+          "asset-3/interface/port-7": {
+            "id": "asset-3/interface/port-7",
+            "assetId": "asset-3",
+            "kind": "network-interface",
+            "name": "PC02 / LAN01",
+            "ports": [
+              {
+                "id": "port-7",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-BB-F6-96",
+              "ipv4": {
+                "mode": "static",
+                "address": "192.168.10.21",
+                "prefix": 24,
+                "interfaceId": "port-7"
+              },
+              "networkOptions": {
+                "gateway": null,
+                "dns": []
+              }
+            }
+          },
+          "asset-4/interface/port-8": {
+            "id": "asset-4/interface/port-8",
+            "assetId": "asset-4",
+            "kind": "network-interface",
+            "name": "SRV-FICHIERS / LAN01",
+            "ports": [
+              {
+                "id": "port-8",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-33-A1-D0",
+              "ipv4": {
+                "mode": "static",
+                "address": "192.168.10.22",
+                "prefix": 24,
+                "interfaceId": "port-8"
+              },
+              "networkOptions": {
+                "gateway": null,
+                "dns": []
+              },
+              "applicationServices": {
+                "smb": true
+              }
+            }
+          },
+          "asset-5/interface/port-9": {
+            "id": "asset-5/interface/port-9",
+            "assetId": "asset-5",
+            "kind": "network-interface",
+            "name": "DC01 / LAN01",
+            "ports": [
+              {
+                "id": "port-9",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-A6-03-AE",
+              "ipv4": {
+                "mode": "static",
+                "address": "192.168.10.23",
+                "prefix": 24,
+                "interfaceId": "port-9"
+              },
+              "networkOptions": {
+                "gateway": null,
+                "dns": []
+              },
+              "applicationServices": {
+                "ad-ds": true
+              }
+            }
+          },
+          "asset-6/interface/port-10": {
+            "id": "asset-6/interface/port-10",
+            "assetId": "asset-6",
+            "kind": "network-interface",
+            "name": "DC02 / LAN01",
+            "ports": [
+              {
+                "id": "port-10",
+                "type": "rj45"
+              }
+            ],
+            "config": {
+              "macAddress": "02-00-03-0C-F2-F1",
+              "ipv4": {
+                "mode": "static",
+                "address": "192.168.10.24",
+                "prefix": 24,
+                "interfaceId": "port-10"
+              },
+              "networkOptions": {
+                "gateway": null,
+                "dns": []
+              },
+              "applicationServices": {
+                "ad-ds": true
+              }
+            }
+          }
+        },
+        "linksById": {
+          "cable-1": {
+            "id": "cable-1",
+            "connected": true,
+            "endpoints": [
+              {
+                "objectId": "asset-2/interface/port-6",
+                "portId": "port-6"
+              },
+              {
+                "objectId": "asset-1/interface/port-1",
+                "portId": "port-1"
+              }
+            ]
+          },
+          "cable-2": {
+            "id": "cable-2",
+            "connected": true,
+            "endpoints": [
+              {
+                "objectId": "asset-3/interface/port-7",
+                "portId": "port-7"
+              },
+              {
+                "objectId": "asset-1/interface/port-2",
+                "portId": "port-2"
+              }
+            ]
+          },
+          "cable-3": {
+            "id": "cable-3",
+            "connected": true,
+            "endpoints": [
+              {
+                "objectId": "asset-4/interface/port-8",
+                "portId": "port-8"
+              },
+              {
+                "objectId": "asset-1/interface/port-3",
+                "portId": "port-3"
+              }
+            ]
+          },
+          "cable-4": {
+            "id": "cable-4",
+            "connected": true,
+            "endpoints": [
+              {
+                "objectId": "asset-5/interface/port-9",
+                "portId": "port-9"
+              },
+              {
+                "objectId": "asset-1/interface/port-4",
+                "portId": "port-4"
+              }
+            ]
+          },
+          "cable-5": {
+            "id": "cable-5",
+            "connected": true,
+            "endpoints": [
+              {
+                "objectId": "asset-6/interface/port-10",
+                "portId": "port-10"
+              },
+              {
+                "objectId": "asset-1/interface/port-5",
+                "portId": "port-5"
+              }
+            ]
+          }
+        },
+        "runtime": {},
+        "domainState": {},
+        "simulationClock": 0,
+        "technicalEvidence": []
+      },
+      "print": {},
+      "storage": {
+        "version": 1,
+        "spaces": [],
+        "mounts": []
+      },
+      "scan": {},
+      "identity": {
+        "format": "identity-access-state",
+        "schemaVersion": 1,
+        "revision": 0,
+        "nextIds": {
+          "account": 6,
+          "group": 4,
+          "folder": 3,
+          "file": 1,
+          "share": 1,
+          "session": 1,
+          "profile": 1,
+          "driveRule": 1,
+          "ou": 1
+        },
+        "domain": {
+          "id": "domain-1",
+          "dnsName": "ad.cybernet.example",
+          "shortName": "CYBERNET",
+          "controllerAssetIds": [
+            "asset-5",
+            "asset-6"
+          ]
+        },
+        "machineMemberships": [
+          {
+            "machineId": "asset-2",
+            "joined": true,
+            "ouId": "ou-1"
+          },
+          {
+            "machineId": "asset-3",
+            "joined": true,
+            "ouId": "ou-1"
+          },
+          {
+            "machineId": "asset-4",
+            "joined": true,
+            "ouId": "ou-1"
+          },
+          {
+            "machineId": "asset-5",
+            "joined": true,
+            "ouId": null
+          },
+          {
+            "machineId": "asset-6",
+            "joined": true,
+            "ouId": null
+          }
+        ],
+        "organizationalUnits": [
+          {
+            "id": "ou-1",
+            "name": "Postes et services",
+            "parentId": null
+          }
+        ],
+        "accounts": [
+          {
+            "id": "account-1",
+            "kind": "domain",
+            "ownerId": "domain-1",
+            "login": "admin",
+            "displayName": "Administrateur fictif",
+            "enabled": true,
+            "locked": false,
+            "credentialRevision": 0,
+            "ouId": null
+          },
+          {
+            "id": "account-2",
+            "kind": "domain",
+            "ownerId": "domain-1",
+            "login": "julie",
+            "displayName": "Julie Martin",
+            "enabled": true,
+            "locked": false,
+            "credentialRevision": 0,
+            "ouId": null
+          },
+          {
+            "id": "account-3",
+            "kind": "local",
+            "ownerId": "asset-2",
+            "login": "Administrateur",
+            "displayName": "Administrateur local du poste PC01",
+            "enabled": true,
+            "locked": false,
+            "credentialRevision": 0,
+            "ouId": null
+          },
+          {
+            "id": "account-4",
+            "kind": "local",
+            "ownerId": "asset-3",
+            "login": "Administrateur",
+            "displayName": "Administrateur local du poste PC02",
+            "enabled": true,
+            "locked": false,
+            "credentialRevision": 0,
+            "ouId": null
+          },
+          {
+            "id": "account-5",
+            "kind": "local",
+            "ownerId": "asset-4",
+            "login": "Administrateur",
+            "displayName": "Administrateur local du serveur de fichiers",
+            "enabled": true,
+            "locked": false,
+            "credentialRevision": 0,
+            "ouId": null
+          },
+          {
+            "id": "account-6",
+            "kind": "domain",
+            "ownerId": "domain-1",
+            "login": "technicien",
+            "displayName": "Technicien fictif",
+            "enabled": true,
+            "locked": false,
+            "credentialRevision": 1,
+            "ouId": null
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-1",
+            "kind": "domain-global",
+            "ownerId": "domain-1",
+            "name": "GG_Comptabilite",
+            "ouId": null
+          },
+          {
+            "id": "group-2",
+            "kind": "domain-local",
+            "ownerId": "domain-1",
+            "name": "DL_Comptabilite_Modification",
+            "ouId": null
+          },
+          {
+            "id": "group-3",
+            "kind": "machine-local",
+            "ownerId": "asset-2",
+            "name": "Support_Local",
+            "ouId": null
+          },
+          {
+            "id": "group-4",
+            "kind": "machine-local",
+            "ownerId": "asset-4",
+            "name": "Utilisateurs du Bureau à distance",
+            "ouId": null
+          }
+        ],
+        "groupMemberships": [
+          {
+            "groupId": "group-1",
+            "memberType": "account",
+            "memberId": "account-2"
+          },
+          {
+            "groupId": "group-2",
+            "memberType": "group",
+            "memberId": "group-1"
+          },
+          {
+            "groupId": "group-3",
+            "memberType": "account",
+            "memberId": "account-3"
+          },
+          {
+            "groupId": "group-4",
+            "memberType": "account",
+            "memberId": "account-6"
+          },
+          {
+            "groupId": "group-4",
+            "memberType": "account",
+            "memberId": "account-5"
+          }
+        ],
+        "administratorAssignments": [
+          {
+            "principalId": "account-1",
+            "scope": "domain"
+          },
+          {
+            "principalId": "account-3",
+            "scope": "machine",
+            "machineId": "asset-2"
+          },
+          {
+            "principalId": "account-5",
+            "scope": "machine",
+            "machineId": "asset-4"
+          }
+        ],
+        "folders": [
+          {
+            "id": "folder-1",
+            "machineId": "asset-4",
+            "parentId": null,
+            "name": "DossiersEntreprise",
+            "inheritanceEnabled": true,
+            "acl": [
+              {
+                "principalId": "account-1",
+                "level": "admin",
+                "inheritable": true
+              },
+              {
+                "principalId": "group-2",
+                "level": "read",
+                "inheritable": true
+              }
+            ]
+          },
+          {
+            "id": "folder-2",
+            "machineId": "asset-4",
+            "parentId": "folder-1",
+            "name": "Comptabilite",
+            "inheritanceEnabled": true,
+            "acl": [
+              {
+                "principalId": "group-2",
+                "level": "write",
+                "inheritable": true
+              }
+            ]
+          },
+          {
+            "id": "folder-3",
+            "machineId": "asset-2",
+            "parentId": null,
+            "name": "Travail",
+            "inheritanceEnabled": true,
+            "acl": [
+              {
+                "principalId": "account-3",
+                "level": "admin",
+                "inheritable": true
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "file-1",
+            "folderId": "folder-2",
+            "name": "Budget.txt",
+            "content": "Budget fictif CyberNet"
+          }
+        ],
+        "shares": [
+          {
+            "id": "share-1",
+            "machineId": "asset-4",
+            "folderId": "folder-2",
+            "name": "Comptabilite",
+            "acl": [
+              {
+                "principalId": "group-2",
+                "level": "write",
+                "inheritable": false
+              },
+              {
+                "principalId": "account-1",
+                "level": "admin",
+                "inheritable": false
+              }
+            ]
+          }
+        ],
+        "sessions": [
+          {
+            "id": "session-1",
+            "machineId": "asset-2",
+            "accountId": "account-2",
+            "kind": "domain",
+            "active": true,
+            "profileId": "profile-1",
+            "mappedDrives": []
+          }
+        ],
+        "profiles": [
+          {
+            "id": "profile-1",
+            "machineId": "asset-2",
+            "accountId": "account-2"
+          }
+        ],
+        "driveMappingRules": [
+          {
+            "id": "driveRule-1",
+            "principalId": "group-1",
+            "shareId": "share-1",
+            "letter": "S"
+          }
+        ]
+      },
+      "smb": {}
+    },
+    "appliedCommandIds": [
+      "remote-bank-0-1",
+      "remote-bank-1-2",
+      "remote-bank-2-3"
+    ]
+  },
+  "users": {
+    "format": "r2d3-users",
+    "version": 1,
+    "nextId": 3,
+    "services": [],
+    "users": [
+      {
+        "id": "user-1",
+        "lastName": "Martin",
+        "firstName": "Camille",
+        "email": "",
+        "phone": "",
+        "mobile": "",
+        "active": true,
+        "supportLevel": 1,
+        "photo": null,
+        "serviceIds": [],
+        "assetIds": [],
+        "accountRefs": []
+      },
+      {
+        "id": "user-2",
+        "lastName": "Leroy",
+        "firstName": "Noa",
+        "email": "",
+        "phone": "",
+        "mobile": "",
+        "active": true,
+        "supportLevel": 2,
+        "photo": null,
+        "serviceIds": [],
+        "assetIds": [],
+        "accountRefs": []
+      }
+    ]
+  },
+  "d3": {
+    "version": 2,
+    "scope": {
+      "studentId": "autonome",
+      "tpId": "r2-temoin"
+    },
+    "next": 2,
+    "revision": 1,
+    "catalogs": {
+      "source": [
+        {
+          "id": "s1",
+          "label": "Téléphone"
+        },
+        {
+          "id": "s2",
+          "label": "Courriel"
+        },
+        {
+          "id": "s3",
+          "label": "Chat"
+        },
+        {
+          "id": "s4",
+          "label": "En personne"
+        },
+        {
+          "id": "s5",
+          "label": "Supervision"
+        },
+        {
+          "id": "s6",
+          "label": "Portail de support"
+        }
+      ],
+      "category": []
+    },
+    "tickets": [
+      {
+        "id": "T1",
+        "number": 1,
+        "title": "Incident diagnostic V29",
+        "description": "",
+        "source": null,
+        "creator": "system-admin",
+        "requester": null,
+        "asset": "asset-2",
+        "type": null,
+        "category": null,
+        "urgency": null,
+        "impact": null,
+        "priority": null,
+        "assignee": "user-1",
+        "status": "Nouveau",
+        "createdAt": "2026-12-14T18:00:00Z",
+        "updatedAt": "2026-12-14T18:00:00Z",
+        "assignedAt": "2026-12-14T18:00:00Z",
+        "startedAt": null,
+        "issue": null,
+        "previous": null,
+        "notes": [],
+        "escalations": [],
+        "escalation": null,
+        "waitReason": null
+      }
+    ],
+    "events": [
+      {
+        "revision": 1,
+        "action": "create",
+        "ticketId": "T1",
+        "actor": "system-admin",
+        "provenance": "student",
+        "step": "diagnostic",
+        "at": "2026-12-14T18:00:00Z",
+        "status": "Nouveau",
+        "issue": null,
+        "details": {
+          "title": "Incident diagnostic V29",
+          "asset": "asset-2",
+          "assignee": "user-1"
+        }
+      }
+    ]
+  },
+  "pedagogicalTrace": {
+    "format": "r2d3-pedagogical-trace",
+    "schemaVersion": 1,
+    "scope": {
+      "studentId": "autonome",
+      "tpId": "r2-temoin"
+    },
+    "definition": {
+      "scenarioId": "acces-distant-v27",
+      "scenarioVersion": "1.0.0"
+    },
+    "workspaceId": "eb4a9a38-e9bb-4e5a-8fbc-f58430f10a86",
+    "generation": null,
+    "coverage": "since-start",
+    "entries": [
+      {
+        "sequence": 1,
+        "operationId": "trace:eb4a9a38-e9bb-4e5a-8fbc-f58430f10a86:1",
+        "source": "d3",
+        "action": "d3.create",
+        "context": {
+          "actorId": "system-admin",
+          "provenance": "student",
+          "step": "diagnostic",
+          "ticketId": "T1",
+          "ticketBinding": "explicit"
+        },
+        "at": "2026-12-14T18:00:00Z",
+        "revisionBefore": 3,
+        "targetId": null,
+        "request": {},
+        "effects": [],
+        "outcome": {
+          "status": "reussie",
+          "result": {}
+        },
+        "revisionAfter": 3,
+        "completedAt": "2026-12-14T18:00:00Z",
+        "completionSequence": 1,
+        "ref": {
+          "source": "d3",
+          "revision": 1,
+          "ticketId": "T1"
+        }
+      },
+      {
+        "sequence": 2,
+        "operationId": "trace:eb4a9a38-e9bb-4e5a-8fbc-f58430f10a86:2",
+        "source": "windows.command",
+        "action": "windows.command",
+        "context": {
+          "actorId": "user-1",
+          "provenance": "student",
+          "step": "diagnostic",
+          "ticketId": null,
+          "ticketBinding": "none"
+        },
+        "at": "2026-12-14T18:00:00Z",
+        "revisionBefore": 3,
+        "targetId": "asset-2",
+        "request": {
+          "portId": "port-6",
+          "command": "ipconfig /all"
+        },
+        "effects": [],
+        "outcome": {
+          "status": "reussie",
+          "result": {
+            "success": true,
+            "output": "Configuration IP de Windows\n\nNom de l’hôte . . . . . . . . . . : PC01\n\nCarte LAN01 :\n   Adresse IPv4 . . . . . . . . . : 192.168.10.20\n   Masque de sous-réseau . . . . : 255.255.255.0\n   Passerelle par défaut . . . . : \n   Adresse physique . . . . . . : 02-00-03-0D-9B-BC\n   DHCP activé . . . . . . . . . : Non\n   Serveur DHCP . . . . . . . . : Sans objet\n   Serveurs DNS . . . . . . . . : "
+          }
+        },
+        "revisionAfter": 3,
+        "completedAt": "2026-12-14T18:00:00Z",
+        "completionSequence": 2
+      }
+    ]
+  },
+  "autonomous": {
+    "version": 1,
+    "definition": {
+      "format": "r2d3-assembly-scenario",
+      "schemaVersion": 1,
+      "scenarioId": "acces-distant-v27",
+      "scenarioVersion": "1.0.0",
+      "storage": {
+        "spaces": []
+      },
+      "diagnosticDefinitions": [
+        {
+          "id": "relation-client-v29",
+          "version": "1",
+          "ticketId": null,
+          "label": "Relation client",
+          "chat": {
+            "clientName": "Client",
+            "greeting": "Bonjour.",
+            "messages": [
+              {
+                "id": "hello",
+                "text": "Bonjour, comment puis-je vous aider ?",
+                "answer": "Merci de votre aide."
+              }
+            ]
+          }
+        },
+        {
+          "id": "diagnostic-v29-produit",
+          "version": "1",
+          "ticketId": "T1",
+          "label": "Diagnostic réseau",
+          "chat": {
+            "clientName": "Sophie",
+            "greeting": "J’ai un problème de réseau.",
+            "typingSpeed": "fast",
+            "messages": [
+              {
+                "id": "access",
+                "text": "Puis-je prendre la main ?",
+                "answer": "Oui. Identifiant 847216390, code fictif 683512.",
+                "once": false
+              },
+              {
+                "id": "check",
+                "text": "Le réseau fonctionne-t-il ?",
+                "answer": "Je ne peux pas le confirmer.",
+                "fact": "confirmed",
+                "answers": {
+                  "true": "Oui, il fonctionne à nouveau.",
+                  "false": "Je ne peux pas le confirmer."
+                },
+                "once": false
+              }
+            ]
+          },
+          "diagnostic": {
+            "groups": [
+              {
+                "title": "PC01",
+                "checks": [
+                  {
+                    "id": "ip",
+                    "label": "Lire IPv4"
+                  },
+                  {
+                    "id": "ping",
+                    "label": "Tester le réseau"
+                  },
+                  {
+                    "id": "transport",
+                    "label": "Vérifier la liaison"
+                  }
+                ]
+              }
+            ],
+            "minimumChecks": 1,
+            "hypotheses": [
+              {
+                "label": "Liaison indisponible",
+                "correct": true
+              },
+              {
+                "label": "Défaut d’impression",
+                "correct": false
+              }
+            ],
+            "interventions": [
+              {
+                "id": "link",
+                "label": "Rétablir la liaison"
+              }
+            ]
+          },
+          "access": {
+            "source": {
+              "assetId": "asset-3",
+              "portId": "port-7",
+              "kind": "computer"
+            },
+            "targets": [
+              {
+                "assetId": "asset-2",
+                "portId": "port-6",
+                "kind": "computer",
+                "modes": [
+                  "teamviewer",
+                  "local"
+                ],
+                "userSessionId": "session-1",
+                "teamviewer": {
+                  "partnerId": "847216390",
+                  "password": "683512"
+                }
+              },
+              {
+                "assetId": "asset-4",
+                "portId": "port-8",
+                "kind": "server",
+                "modes": [
+                  "rds"
+                ],
+                "rdsGroupIds": [
+                  "group-4"
+                ]
+              }
+            ],
+            "authorizations": [
+              {
+                "messageId": "access",
+                "assetId": "asset-2",
+                "allowed": true
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "ip",
+              "kind": "verification",
+              "source": "windows.command",
+              "assetId": "asset-2",
+              "match": {
+                "command": "ipconfig /all"
+              }
+            },
+            {
+              "id": "ping",
+              "kind": "verification",
+              "source": "windows.command",
+              "assetId": "asset-2",
+              "match": {
+                "command": "ping 192.168.10.22"
+              }
+            },
+            {
+              "id": "transport",
+              "kind": "verification",
+              "source": "query",
+              "assetId": "asset-2",
+              "match": {
+                "type": "network.transportReachability",
+                "sourceId": "asset-2",
+                "sourcePortId": "port-6",
+                "targetId": "asset-4",
+                "targetPortId": "port-8"
+              },
+              "pass": {
+                "path": [
+                  "success"
+                ],
+                "equals": true
+              },
+              "observationPath": [
+                "success"
+              ]
+            },
+            {
+              "id": "link",
+              "kind": "intervention",
+              "source": "dispatch",
+              "assetId": "asset-2",
+              "match": {
+                "type": "cable.attach",
+                "targetId": "cable-1"
+              }
+            }
+          ],
+          "facts": [
+            {
+              "name": "reachable",
+              "query": {
+                "type": "network.transportReachability",
+                "sourceId": "asset-2",
+                "sourcePortId": "port-6",
+                "targetId": "asset-4",
+                "targetPortId": "port-8"
+              },
+              "path": [
+                "success"
+              ],
+              "equals": true
+            },
+            {
+              "name": "confirmed",
+              "evidenceId": "ping"
+            }
+          ],
+          "closure": {
+            "requireVerifications": [
+              "ping"
+            ],
+            "facts": {
+              "reachable": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

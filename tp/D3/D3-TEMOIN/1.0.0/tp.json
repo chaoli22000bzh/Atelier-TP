@@ -1,0 +1,50 @@
+{
+  "format": "c2-tp",
+  "schemaVersion": 1,
+  "id": "D3-TEMOIN",
+  "version": "1.0.0",
+  "title": "Témoin technique : traiter un incident",
+  "family": "D3",
+  "entry": "index.html",
+  "missions": [
+    {
+      "id": "intervenir",
+      "title": "Prendre en charge un ticket",
+      "activities": [
+        {
+          "id": "parc",
+          "title": "Intervenir sous rôle technicien",
+          "moduleIds": [
+            "parc"
+          ],
+          "fields": [
+            {
+              "id": "constat",
+              "label": "Compte rendu d’intervention",
+              "type": "textarea",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [],
+  "modules": [
+    {
+      "id": "parc",
+      "type": "r2d3",
+      "version": "30.1.0",
+      "scenario": "scenarios/parc-initial.json"
+    }
+  ],
+  "host": {
+    "apiVersion": "1",
+    "requiredCapabilities": [
+      "getContext",
+      "loadWork",
+      "saveAnswer",
+      "submitWork"
+    ]
+  }
+}
