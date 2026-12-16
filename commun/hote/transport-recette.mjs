@@ -107,10 +107,10 @@ export function createRecipeTransport({manifest,store,copyId="recette-locale",ge
   if(!native)return Promise.resolve(fail("UNAVAILABLE","Dépôt natif non activé."));
   const n=nativeModules[id];
   if(!n||actorId!==n.actorId)return Promise.resolve(fail("UNAUTHORIZED","Acteur ou instance non autorisé."));
-  const actor=state?.users?.users?.find?.(u=>u.id===actorId);
+  const actor=Array.isArray(state?.users?.users)?state.users.users.find(u=>u?.id===actorId):null;
   let scopeMatches=false;
   try{scopeMatches=canonical(state.scope)===canonical(n.scope);}catch{}
-  if(!record(state)||state.format!=="r2d3-functional-state"||state.version!==2||!scopeMatches||state.assembly?.format!=="r2d3-assembly-state"||state.assembly.scenarioId!==n.scenarioId||state.assembly.scenarioVersion!==n.scenarioVersion||state.autonomous?.version!==1||state.autonomous.definition?.scenarioId!==n.scenarioId||!record(state.d3)||!record(state.pedagogicalTrace)||!actor?.active||actor.supportLevel!==n.supportLevel)return Promise.resolve(fail("INVALID","Snapshot natif V2 ou contexte incohérent."));
+  if(!record(state)||state.format!=="r2d3-functional-state"||state.version!==2||!scopeMatches||state.assembly?.format!=="r2d3-assembly-state"||state.assembly.scenarioId!==n.scenarioId||state.assembly.scenarioVersion!==n.scenarioVersion||state.autonomous?.version!==1||state.autonomous.definition?.scenarioId!==n.scenarioId||!record(state.d3)||!record(state.pedagogicalTrace)||!Array.isArray(state.pedagogicalTrace.entries)||actor?.active!==true||actor.supportLevel!==n.supportLevel)return Promise.resolve(fail("INVALID","Snapshot natif V2 ou contexte incohérent."));
   return write("depositNative",{id,state,actorId},opt,s=>{
    const reference="depot-natif-fictif-"+(s.revision+1);
    s.deposits[id]={reference,state:copy(state),actorId,revision:s.revision+1,fictif:true};

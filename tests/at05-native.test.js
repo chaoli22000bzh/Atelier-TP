@@ -59,3 +59,18 @@ test("1A : dépôt supérieur à 64 Kio accepté, 4 Mio refusés sans écriture"
  assert.equal((await x.depositNative("parc",{...payload,state:{...state,large:"x".repeat(4*1024*1024)}},opt)).code,"TOO_LARGE");
  assert.equal((await x.depositNative("parc",{...payload,state:{...state,large:"x".repeat(100000)}},opt)).ok,true);
 });
+
+test("1A : dépôt conservé et finalisation après rechargement sans nouvelle capture",async()=>{
+ const x=setup(),opt={expectedRevision:0,requestId:"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"};
+ assert.equal((await x.depositNative("parc",payload,opt)).ok,true);
+ const w=await x.host.loadWork();assert.equal(w.revision,1);
+ const resumed=createNativeSubmission({host:x.host,depositNative:x.depositNative,moduleId:"parc",actorId:"user-1",revision:w.revision,existingDeposit:w.data.deposits.parc,uuid:ids()});
+ const r=await resumed.submit({submit(){throw Error("Pas de nouveau snapshot");}});
+ assert.equal(r.ok,true);assert.equal(r.revision,2);
+ assert.deepEqual((await x.inspectNativeDeposit("parc")).data.state,state);
+});
+test("1A : acquittement du pont incohérent ne finalise pas",async()=>{
+ const x=setup();
+ const r=await x.ctl.submit({async submit(){await x.ctl.deposit(payload);return {ok:true,depositId:"autre",revision:1};}});
+ assert.equal(r.code,"FAILED");const w=await x.host.loadWork();assert.equal(w.revision,1);assert.equal(w.data.submission,null);
+});

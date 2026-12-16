@@ -30,11 +30,11 @@ const definitions=[
 for(const w of definitions)for(const p of ["tp.json","index.html","scenarios/parc-initial.json"])generatedPaths.push("tp/"+w.family+"/"+w.id+"/1.0.0/"+p);
 function assertAtelierClean(){
  const status=git(root,["status","--porcelain=v1","-z","--untracked-files=all"],{encoding:"utf8"});
- for(const row of status.split("\0").filter(Boolean)){assert.ok(/^(\?\?| M|M |A ) /.test(row)||row.startsWith("?? ")||row.startsWith(" M ")||row.startsWith("M  ")||row.startsWith("A  "),"État Git non pris en charge : "+row);assert.ok(generatedPaths.includes(row.slice(3)),"Modification hors périmètre : "+row);}
+ for(const row of status.split("\0").filter(Boolean)){assert.ok(["?? "," M ","M  ","A  "].includes(row.slice(0,3)),"État Git non pris en charge : "+row);assert.ok(generatedPaths.includes(row.slice(3)),"Modification hors périmètre : "+row);}
 }
-function sameOrCreate(path,bytes){
+function sameOrCreate(path,bytes,allowCRLF=false){
  const b=Buffer.from(bytes);
- if(existsSync(path)){assert.deepEqual(readFileSync(path),b,"Fichier existant différent : "+path);return;}
+ if(existsSync(path)){const previous=readFileSync(path);if(allowCRLF)assert.equal(previous.toString("utf8").replace(/\r\n/g,"\n"),b.toString("utf8"),"Fichier existant différent : "+path);else assert.deepEqual(previous,b,"Fichier existant différent : "+path);return;}
  mkdirSync(dirname(path),{recursive:true});writeFileSync(path,b,{flag:"wx"});
 }
 const jsonBytes=x=>JSON.stringify(x,null,2)+"\n";
@@ -63,6 +63,7 @@ try{
  assert.deepEqual(paths.sort(),[...expected].sort());
  console.log("PASS AT05-INTEGRITE : "+expected.size+" fichiers Git officiels (237 + manifeste), SHA-256 conformes");
  const fixtureModule=await import(pathToFileURL(join(r2d3,"tests/fixtures/diagnostic-product-v29.mjs")).href);
+ const {executeWindowsNetworkCommand}=await import(pathToFileURL(join(r2d3,"src/assembly-windows-network-v1.js")).href);
  const catalogue=readJson(join(root,"catalogue.json"));
  const witnesses=[];
  for(const w of definitions){
@@ -79,13 +80,14 @@ try{
    const fixture=fixtureModule.createProductFixture({scope:{studentId:"autonome",tpId:w.id.toLowerCase()}});
    try{
     if(w.family==="D3"){fixture.start();fixture.bank.tickets.command("escalate",{ticketId:fixture.ticket.id,n2:w.actorId});}
+    else{fixture.setActor(w.actorId);const r=executeWindowsNetworkCommand({assembly:fixture.bank.assembly,assetId:fixture.pc.assetId,portId:fixture.pc.portId,commandId:()=>"at05-r2-baseline-ipconfig",command:"ipconfig /all"});assert.equal(r.success,true);}
     fixture.setActor("system-admin");park=fixture.exportPark();
    }finally{fixture.bank.destroy();}
   }
   nativeContext(launch,park);assert.equal(park.scope.tpId,w.id.toLowerCase());
   if(w.family==="D3"){assert.equal(park.d3.tickets[0].escalation.n2,w.actorId);assert.ok(park.pedagogicalTrace.entries.length>0);}
   else assert.equal(park.d3.tickets[0].escalation??null,null);
-  sameOrCreate(join(path,"tp.json"),jsonBytes(m));sameOrCreate(join(path,"index.html"),html(w));
+  sameOrCreate(join(path,"tp.json"),jsonBytes(m),true);sameOrCreate(join(path,"index.html"),html(w),true);
   if(!existsSync(parkPath))sameOrCreate(parkPath,jsonBytes(park));
   for(const p of resourcePaths(m))assert.ok(existsSync(join(path,p)),p);
   const previous=catalogue.paquets.find(p=>p.manifest===entry.manifest);
