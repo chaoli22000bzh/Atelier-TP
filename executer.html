@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exécution 1A | Atelier-TP</title><link rel="stylesheet" href="assets/css/atelier.css"><link rel="stylesheet" href="recette/at04/recette.css"><link rel="stylesheet" href="assets/css/execution-at05.css"><script type="module" src="assets/js/execution-at05.mjs"></script></head>
+<body><main class="execution">
+<header class="execution-head"><a id="retour" href="./">Accueil Atelier-TP</a><span class="version">AT05 · candidat 1A</span></header>
+<h1 id="titre">Chargement du TP…</h1>
+<p class="notice">Recette locale, données fictives uniquement. Les actions R2D3 sont natives ; leur dépôt et la remise H1 sont fictifs. Aucun envoi à C². Les actions techniques non déposées ne sont pas conservées après fermeture.</p>
+<div class="generation"><label for="generation">Génération fictive</label> <input id="generation" type="number" min="1" max="9999" value="1"><button id="ouvrir" type="button" disabled>Ouvrir cette génération</button></div>
+<p id="statut" role="status" aria-live="polite">Vérification du contexte et de la distribution…</p>
+<p id="revision"></p>
+<div id="travail" hidden>
+<iframe id="paquet" title="Consignes et réponses du TP"></iframe>
+<p id="non-enregistre" class="notice" hidden>Modifications non acquittées. Ne fermez pas la page avant la confirmation.</p>
+<div class="actions"><button id="sauver" type="button" disabled>Enregistrer les réponses modifiées</button><button id="remettre" type="button" disabled>Remettre mon travail (fictif)</button></div>
+<p id="message" role="status" aria-live="polite"></p>
+<p id="depot"></p>
+<h2>Parc informatique R2D3</h2>
+<p id="acteur"></p><iframe id="park" title="Parc pédagogique R2D3" hidden></iframe>
+</div>
+<dialog id="confirmation" class="confirmation" aria-labelledby="modal-title" aria-describedby="modal-message"><h2 id="modal-title" data-modal-title></h2><p id="modal-message" data-modal-message></p><div class="confirmation-actions"><button type="button" data-modal-cancel>Annuler</button><button type="button" data-modal-accept class="confirmation-primaire">Confirmer</button></div></dialog>
+</main></body></html>

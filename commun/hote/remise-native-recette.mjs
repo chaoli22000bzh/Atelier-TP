@@ -1,9 +1,10 @@
 // Orchestration 1A privée de l'hôte. Aucune API supplémentaire pour le paquet.
 const fail=(code,message)=>({ok:false,code,message});
 const copy=x=>JSON.parse(JSON.stringify(x));
-export function createNativeSubmission({host,depositNative,moduleId,actorId,revision,uuid=()=>crypto.randomUUID(),onRevision=()=>{}}){
+export function createNativeSubmission({host,depositNative,moduleId,actorId,revision,existingDeposit=null,uuid=()=>crypto.randomUUID(),onRevision=()=>{}}){
  if(!Number.isSafeInteger(revision)||revision<0)throw Error("Révision de départ invalide.");
  let busy=false,submitted=false,answer=null,deposit=null,final=null,ack=null;
+ if(existingDeposit&&(!existingDeposit.reference||existingDeposit.revision!==revision))throw Error("Dépôt conservé à une autre révision.");
  const options=()=>({expectedRevision:revision,requestId:uuid()});
  async function retry(call){
   let r;
@@ -31,7 +32,7 @@ export function createNativeSubmission({host,depositNative,moduleId,actorId,revi
   get pending(){return !!(answer||deposit||final);},
   get submitted(){return submitted;},
   async saveAnswer(ref,value){
-   if(busy||submitted||deposit||final)return fail("CONFLICT","Une remise est engagée.");
+   if(busy||submitted||deposit||final||existingDeposit)return fail("CONFLICT","Une remise est engagée.");
    if(answer&&(answer.ref!==ref||answer.value!==value))return fail("CONFLICT","Réessayer d'abord la réponse en attente.");
    answer??={ref,value,options:options()};
    busy=true;
@@ -48,6 +49,7 @@ export function createNativeSubmission({host,depositNative,moduleId,actorId,revi
    busy=true;
    try{
     if(final)return await finish();
+    if(existingDeposit){final=options();return await finish();}
     if(deposit){
      // Rejouer le même snapshot et le même UUID, sans le régénérer.
      const r=await sendDeposit();if(!r.ok)return r;
