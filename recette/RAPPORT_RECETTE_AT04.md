@@ -48,3 +48,9 @@ Les tests de panne de stockage, perte d'acquittement et rejeu sont automatisés 
 ## Dépendances et avis
 AT05 : résolution officielle, lancement et liaison du module R2D3, scénario natif, véritables rôles N1/N2, preuves natives, snapshot pédagogique 1A. C² : authentification, dépôt et acquittement NAS réels, sécurité, transactions serveur. Aucune de ces fonctions n'est annoncée opérationnelle.
 AT04 : développements du banc et du transport terminés, clôture soumise au coordinateur après recette humaine et vérification IndexedDB réelle ; liaison générique du DOM original livrée mais reste à recetter dans le navigateur. Aucun Codex, aucun autre dépôt modifié.
+
+## Correctif ergonomique AT04-ERG-01 (16 décembre 2026)
+Charles confirme les tests humains 1 (enregistrement R1), 2 (reprise après fermeture Firefox), 3 (isolation R1/R2), 4 (preuves fictives R2). Test 5 : confirmation native observée et refusée par Charles ; remplacement autorisé. Le résultat de remise après acceptation reste à vérifier avec la nouvelle modale.
+Les trois appels confirm() de la recette sont remplacés par une modale HTML intégrée commune : remise, ouverture/reprise et relecture avec saisie non enregistrée. Le retour accueil utilise également cette modale. Annulation et Échap n'effectuent aucune opération. Aucun changement de transport H1, persistance, paquet pédagogique ou version des témoins.
+La fermeture/actualisation du navigateur ne peut pas afficher une modale HTML : l'ancienne alerte beforeunload est supprimée pour respecter l'interdiction des fenêtres natives, remplacée par un avertissement visible dès qu'une saisie reste non acquittée. Seules les écritures acquittées sont garanties après fermeture ; ce choix doit être vérifié par Charles.
+Contrôles structurels du correctif et syntaxe JavaScript réalisés ; rendu et interaction réels à vérifier via Pages, en particulier annulation puis confirmation de remise sur PC et smartphone. AT04 reste ouvert.
