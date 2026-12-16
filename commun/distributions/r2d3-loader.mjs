@@ -7,7 +7,7 @@ export function resolveDistribution(catalogue,version){
  if(!catalogue||!Array.isArray(catalogue.distributions))throw Error("Registre interne invalide.");
  const seen=new Set();
  for(const d of catalogue.distributions){
-  if(!d||!exactVersion(d.version)||seen.has(d.version)||d.type!=="r2d3"||!/^[a-f0-9]{40}$/.test(d.sourceSha)||!/^[a-f0-9]{64}$/.test(d.manifestSha256)||!relativePath(d.root)||!d.root.startsWith("commun/distributions/r2d3/"+d.version+"/")||!relativePath(d.entry)||!["module","document"].includes(d.kind)||d.approved!==true)throw Error("Distribution non autorisée ou métadonnées invalides.");
+  if(!d||!exactVersion(d.version)||seen.has(d.version)||d.type!=="r2d3"||!/^[a-f0-9]{40}$/.test(d.sourceSha)||!/^[a-f0-9]{64}$/.test(d.manifestSha256)||!relativePath(d.root)||!(d.originRoot===true?d.root==="R2D3/distribution/portails/"+d.version&&d.kind==="module"&&d.entry==="src/pedagogical-bridge-v30-1.js"&&d.application==="index.html"&&/^[a-f0-9]{40}$/.test(d.deliverySha):d.root.startsWith("commun/distributions/r2d3/"+d.version+"/"))||!relativePath(d.entry)||!["module","document"].includes(d.kind)||d.approved!==true)throw Error("Distribution non autorisée ou métadonnées invalides.");
   seen.add(d.version);
  }
  const d=catalogue.distributions.find(d=>d.version===version);

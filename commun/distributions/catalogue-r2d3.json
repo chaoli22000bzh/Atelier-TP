@@ -1,1 +1,17 @@
-{"distributions":[]}
+{
+  "distributions": [
+    {
+      "version": "30.1.0",
+      "type": "r2d3",
+      "sourceSha": "9fbfed62134aad9039ed278c634ef48871eaab75",
+      "deliverySha": "30d76a977fdcc6c2a80c34c214b693e53d09296a",
+      "manifestSha256": "feb026cd28fcd7710ba185f6a8e1a01b306339a7d46b8e460a7ee975df9b391e",
+      "root": "R2D3/distribution/portails/30.1.0",
+      "originRoot": true,
+      "entry": "src/pedagogical-bridge-v30-1.js",
+      "application": "index.html",
+      "kind": "module",
+      "approved": true
+    }
+  ]
+}
