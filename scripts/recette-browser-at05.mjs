@@ -18,6 +18,8 @@ export async function runBrowserAT05({chromium,origin,witnesses,distPrefix}){
   if(viaCatalogue){await page.goto(origin+"/Atelier-TP/");const card=page.locator("a.carte").filter({hasText:w.id});await card.click({timeout:20000});}
   else await page.goto(url(w.id,generation));
   await waitText(page,"#statut","Parc pédagogique chargé automatiquement.");
+  const timing=await page.evaluate(()=>Object.fromEntries(["at05-preparation","at05-montage-r2d3","at05-total"].map(k=>[k,performance.getEntriesByName(k).at(-1)?.duration])));
+  assert.ok(Object.values(timing).every(n=>Number.isFinite(n)&&n>=0));console.log("AT05 durée ms",timing);
   const frame=page.frameLocator("#park"),role=frame.locator("#demo-role");
   assert.equal(await role.inputValue(),w.actorId);assert.equal(await role.isDisabled(),true);
   assert.match(await frame.locator("#actor-role").textContent(),new RegExp("N"+w.supportLevel));
@@ -33,6 +35,8 @@ export async function runBrowserAT05({chromium,origin,witnesses,distPrefix}){
  async function answer(page,value){await page.frameLocator("#paquet").locator("textarea[data-tp-field]").fill(value);await page.locator("#sauver").click();await waitText(page,"#message","Réponses enregistrées localement");}
  async function submit(page,{cancel=false}={}){
   await page.locator("#remettre").click();const modal=page.getByRole("dialog");await modal.waitFor();
+  assert.equal(await modal.locator("xpath=../self::*[contains(@class,'c2-modal')]").count(),1,"Composant modal C2 officiel attendu");
+  assert.ok(await modal.evaluate(el=>{const s=getComputedStyle(el),body=getComputedStyle(document.body);return s.color===body.color&&el.getBoundingClientRect().width<=innerWidth&&el.scrollWidth<=el.clientWidth+2;}),"Couleurs ou débordement de la modale C2");
   if(cancel){await modal.getByRole("button",{name:"Annuler",exact:true}).click();assert.match(await page.locator("#revision").textContent(),/Travail non remis/);await page.locator("#remettre").click();}
   await modal.getByRole("button",{name:"Remettre",exact:true}).click();
  }

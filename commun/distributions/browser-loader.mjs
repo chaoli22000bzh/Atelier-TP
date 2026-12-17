@@ -20,19 +20,19 @@ export async function verifyOfficialDistribution(d){
   const m=JSON.parse(new TextDecoder().decode(bytes));
   if(m.version!==d.version||m.sourceSha!==d.sourceSha||m.entrypoints?.pedagogicalHost?.path!==d.entry||m.entrypoints?.application?.path!==d.application||!m.api?.[d.entry]?.includes("mountPedagogicalPark")||!Array.isArray(m.files))throw Error("Contrat de distribution incorrect.");
   // Vérification des deux points d'entrée au lancement. Le script Windows vérifie tous les fichiers.
-  for(const path of [d.entry,d.application]){
+  await Promise.all([d.entry,d.application].map(async path=>{
    const entry=m.files.find(f=>f.path===path);
    const payload=await (await get(distUrl(d,path))).arrayBuffer();
    if(!entry||entry.size!==payload.byteLength||entry.sha256!==await digest(payload))throw Error("Intégrité du point d'entrée "+path+" incorrecte.");
-  }
+  }));
   return m;
  })().catch(e=>{verified.delete(key);throw e;}));
  return verified.get(key);
 }
 const load=createDistributionLoader(path=>import((path.startsWith("R2D3/distribution/portails/")?new URL("/"+path,root):localUrl(path)).href));
-export async function preparePublishedR2D3(manifest,moduleId,packagePath){const catalogue=await readJson("commun/distributions/catalogue-r2d3.json");return prepareR2D3({manifest,moduleId,packagePath,catalogue,readJson});}
-export async function loadPreparedModule(prepared){
- const catalogue=await readJson("commun/distributions/catalogue-r2d3.json");
+export async function preparePublishedR2D3(manifest,moduleId,packagePath,catalogue){catalogue??=await readJson("commun/distributions/catalogue-r2d3.json");return prepareR2D3({manifest,moduleId,packagePath,catalogue,readJson});}
+export async function loadPreparedModule(prepared,catalogue){
+ catalogue??=await readJson("commun/distributions/catalogue-r2d3.json");
  const d=resolveDistribution(catalogue,prepared.distribution.version);
  if(d.sourceSha!==prepared.distribution.sourceSha||d.manifestSha256!==prepared.distribution.manifestSha256||prepared.entryPath!==d.root+"/"+d.entry)throw Error("Distribution préparée incohérente.");
  if(d.originRoot)await verifyOfficialDistribution(d);
