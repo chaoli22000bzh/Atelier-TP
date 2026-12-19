@@ -3,6 +3,10 @@ import { createTpHost } from '../../commun/hote/ctp-host-h1.mjs';
 import { createRecipeTransport } from '../../commun/hote/transport-recette.mjs';
 import { createIndexedRecipeStore } from '../../commun/hote/stockage-recette.mjs';
 import { bindP2Fields } from '../../commun/hote/liaison-p2-recette.mjs';
+async function ask(message, action) {
+  const {confirmC2} = await import('/R2D3/distribution/portails/30.1.0/src/c2-modal-v1.js');
+  return confirmC2(message, document, action);
+}
 const $ = id => document.getElementById(id);
 const fieldRef = 'organiser/planning/planning';
 const rows = [{id:'installer-ap',label:'Installer le point d’accès'}, {id:'tester-ap',label:'Tester le point d’accès'}, {id:'documenter',label:'Rédiger le compte rendu'}];
@@ -34,7 +38,7 @@ async function applyWork(data, revision){
 }
 async function load(){const r=await current.host.loadWork();if(!r.ok)throw Error(`${r.code} : ${r.message}`);await applyWork(r.data,r.revision);}
 async function open(){
-  if(dirty.size && !window.confirm('Abandonner les modifications non enregistrées et changer de génération ?'))return;
+  if(dirty.size && !await ask('Abandonner les modifications non enregistrées et changer de génération ?', 'Ouvrir'))return;
   const generation=Number($('generation').value);if(!Number.isSafeInteger(generation)||generation<1||generation>9999)throw Error('Génération invalide');
   const {transport}=createRecipeTransport({manifest,store,copyId:'recette-gantt',generation});
   current={host:createTpHost({transport}),revision:0,work:null};
@@ -48,11 +52,11 @@ async function save(){
   }
   await load();message('Enregistrement fictif acquitté.');
 }
-async function submit(){if(!window.confirm('Confirmer la remise fictive ? La génération deviendra en lecture seule.'))return;await save();const r=await current.host.submitWork({expectedRevision:current.revision,requestId:crypto.randomUUID()});if(!r.ok)throw Error(`${r.code} : ${r.message}`);await load();message('Remise fictive acquittée.');}
+async function submit(){if(!await ask('Confirmer la remise fictive ? La génération deviendra en lecture seule.', 'Remettre'))return;await save();const r=await current.host.submitWork({expectedRevision:current.revision,requestId:crypto.randomUUID()});if(!r.ok)throw Error(`${r.code} : ${r.message}`);await load();message('Remise fictive acquittée.');}
 async function work(fn){if(busy)return;lock(true);try{await fn()}catch(error){message(`ERREUR : ${error.message}`);status('Échec : aucun succès présumé.');}finally{lock(false)}}
 $('theme').addEventListener('change',e=>{if(e.target.value==='auto')document.body.removeAttribute('data-theme');else document.body.dataset.theme=e.target.value});
 $('open').addEventListener('click',()=>work(open));
 $('save').addEventListener('click',()=>work(save));
-$('reload').addEventListener('click',()=>work(async()=>{if(dirty.size&&!window.confirm('Abandonner les modifications non enregistrées ?'))return;await load();message('Dernière réponse acquittée restaurée sans nouvel enregistrement.')}));
+$('reload').addEventListener('click',()=>work(async()=>{if(dirty.size&&!await ask('Abandonner les modifications non enregistrées ?', 'Relire'))return;await load();message('Dernière réponse acquittée restaurée sans nouvel enregistrement.')}));
 $('submit').addEventListener('click',()=>work(submit));
 work(open);

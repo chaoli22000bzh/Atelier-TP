@@ -28,3 +28,7 @@ Ces contrôles de navigateur utilisent le code du composant chargé directement 
 - Vérifier sur l'hôte C² réel la résolution locale de la dépendance et le fonctionnement hors Internet. Ce dernier contrôle relève de l'intégration C², pas de la recette générique Atelier-TP.
 
 **Décision demandée :** revue technique du candidat sur branche, puis autorisation de publication de recette. Ne pas considérer V1.0.0 ni D1-01 comme définitivement validés avant les tests manquants.
+
+## Correction des confirmations du banc
+
+Les trois confirmations natives (changement de génération avec modifications, relecture avec modifications, remise fictive) utilisent désormais `confirmC2` et la feuille de style officielle de la distribution R2D3 30.1.0, comme AT05. Aucun dialogue natif de secours : une indisponibilité du module interrompt l'opération et affiche une erreur. La dépendance concerne uniquement le banc de recette, pas la bibliothèque Gantt. Contrôle statique effectué ; validation navigateur des boutons Annuler/Confirmer et des thèmes encore à réaliser.
