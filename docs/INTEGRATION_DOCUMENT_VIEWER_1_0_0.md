@@ -36,6 +36,7 @@ Destinataires : responsable Atelier-TP, responsable d'intégration C² et auteur
 - Paquet fictif hors catalogue : `recette/document-viewer/paquet/1.0.0/` (`DV-TEMOIN`), deux annexes WebP et quatre boutons de refus attendus (document absent, chemin hors paquet, URL externe, format non WebP).
 - Les réponses sont enregistrées par la façade H1 et le transport fictif IndexedDB existants ; aucune donnée réelle.
 - Test Node : `tests/document-viewer.test.js` (résolution exacte, fichiers présents, absence d'URL externe et de dépendance D3).
+- Tests navigateur : `tests/playwright/document-viewer.m01c.mjs`, hors `npm test` (Playwright non installé dans le dépôt). Lancer depuis un dossier où `playwright` est installé, serveur local actif : `BASE_URL=http://localhost:8080/Atelier-TP/ C2_DIR=<chemin C2> node <chemin>/tests/playwright/document-viewer.m01c.mjs`.
 
 ## Corrections M01A (composant 1.0.0, non publié sur `main`)
 
@@ -49,5 +50,5 @@ Destinataires : responsable Atelier-TP, responsable d'intégration C² et auteur
 - Inspection statique des gardes de même origine, confinement, focus, Escape, popup, repli et absence de persistance : PASS.
 - Identité des 3 blobs Atelier-TP/C² : PASS.
 - Tests Node (`npm test`) : PASS, dont `tests/document-viewer.test.js`.
-- Tests Playwright M01C (Chromium, Firefox) : **en attente du feu vert de Charles**.
+- Tests Playwright M01C T01 à T19 (`tests/playwright/document-viewer.m01c.mjs`, Chromium et Firefox) : **37 PASS, 0 FAIL** ; détail et réserves dans le rapport C² `docs/RAPPORT_R2D_TP_V02_DOCUMENT_VIEWER.md`, section 6.
 - Recette humaine H01 à H05 et NAS : **NON EFFECTUÉES**.

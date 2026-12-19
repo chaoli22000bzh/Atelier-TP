@@ -5,14 +5,14 @@
 <title>Recette · Visualiseur documentaire C² 1.0.0</title>
 <link rel="stylesheet" href="../../assets/css/atelier.css">
 <style>
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--bord);font-size:14px}
 header a{color:var(--accent);padding:6px 0}
 output{flex:1 1 190px}
 select,button{font:inherit;min-height:36px}
-details{padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--bord);font-size:14px}
+details{max-height:40dvh;overflow:auto;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--bord);font-size:14px}
 details li{margin:4px 0}
-iframe{flex:1;width:100%;border:0;min-height:70vh}
+iframe{flex:1;width:100%;border:0;min-height:0}
 </style>
 <header>
  <a href="../../">Atelier C²</a>
@@ -33,5 +33,5 @@ iframe{flex:1;width:100%;border:0;min-height:70vh}
  <p>Paquet et données fictifs, enregistrés uniquement dans ce navigateur. La section « Contrôles techniques » du paquet doit afficher un refus pour chaque bouton.</p>
 </details>
 <iframe title="Paquet de recette DV-TEMOIN"></iframe>
-<script type="module" src="recette.mjs?v=1"></script>
+<script type="module" src="recette.mjs?v=2"></script>
 </html>

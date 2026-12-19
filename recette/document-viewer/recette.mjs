@@ -7,6 +7,7 @@ import {bindP2Fields} from "../../commun/hote/liaison-p2-recette.mjs";
 
 const packageBase=new URL("paquet/1.0.0/",import.meta.url);
 const frame=document.querySelector("iframe"), theme=document.querySelector("#theme");
+if(matchMedia("(max-width:600px)").matches)document.querySelector("details").open=false;
 const status=text=>document.querySelector("#state").textContent=text;
 const query=new URLSearchParams(location.search);
 const generation=Number(query.get("generation")??localStorage.getItem("recette-document-viewer")??1);
