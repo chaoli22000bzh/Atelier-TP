@@ -1,0 +1,1247 @@
+{
+  "format": "c2-tp",
+  "schemaVersion": 1,
+  "id": "D1-01",
+  "version": "1.0.0",
+  "title": "Installation d’un point d’accès Wi-Fi dans une mairie",
+  "family": "D1",
+  "entry": "index.html",
+  "missions": [
+    {
+      "id": "demande",
+      "title": "Comprendre la demande",
+      "activities": [
+        {
+          "id": "releve",
+          "title": "Relève les faits",
+          "fields": [
+            {
+              "id": "lieu",
+              "label": "Quel lieu faut-il équiper ?",
+              "type": "text"
+            },
+            {
+              "id": "usages",
+              "label": "À quoi sert la salle ?",
+              "type": "text"
+            },
+            {
+              "id": "taille",
+              "label": "Quelles sont ses dimensions ?",
+              "type": "text"
+            },
+            {
+              "id": "batiment",
+              "label": "Comment est le bâtiment ?",
+              "type": "text"
+            },
+            {
+              "id": "rj",
+              "label": "Y a-t-il une prise RJ45 ?",
+              "type": "boolean"
+            },
+            {
+              "id": "courant",
+              "label": "Y a-t-il des prises électriques ?",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "id": "analyse",
+          "title": "Choisis une réponse par question",
+          "fields": [
+            {
+              "id": "q1",
+              "label": "Le client dit : « Il y a une prise RJ45 dans la salle ». On peut conclure :",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "que l’Internet fonctionne"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "qu’il faudra vérifier sur place"
+                }
+              ]
+            },
+            {
+              "id": "q2",
+              "label": "Une prise RJ45 peut servir :",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "uniquement au réseau informatique"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "à plusieurs usages possibles"
+                }
+              ]
+            },
+            {
+              "id": "q3",
+              "label": "Avant d’utiliser la prise RJ45 pour le projet, il faut :",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "brancher directement le point d’accès"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "tester la prise"
+                }
+              ]
+            },
+            {
+              "id": "q4",
+              "label": "Le client demande « du Wi-Fi dans la salle ». Cela garantit :",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "l’accès à Internet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "seulement une liaison sans fil"
+                }
+              ]
+            },
+            {
+              "id": "q5",
+              "label": "« Installer un point d’accès Wi-Fi » est :",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "un besoin"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "une solution"
+                }
+              ]
+            },
+            {
+              "id": "q6",
+              "label": "« Le bâtiment a des murs épais » est :",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "une contrainte"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "un objectif"
+                }
+              ]
+            },
+            {
+              "id": "q7",
+              "label": "Un cahier des charges sert surtout à :",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "cadrer le besoin"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "choisir le matériel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enquete",
+      "title": "Préparer la visite",
+      "activities": [
+        {
+          "id": "controle",
+          "title": "Construis ta liste de vérifications",
+          "fields": [
+            {
+              "id": "action-1",
+              "label": "Vérifier si la prise RJ45 fonctionne",
+              "type": "boolean"
+            },
+            {
+              "id": "action-2",
+              "label": "Choisir la marque du point d’accès Wi-Fi",
+              "type": "boolean"
+            },
+            {
+              "id": "action-3",
+              "label": "Vérifier à quoi est reliée la prise RJ45",
+              "type": "boolean"
+            },
+            {
+              "id": "action-4",
+              "label": "Demander combien de personnes utiliseront le Wi-Fi en même temps",
+              "type": "boolean"
+            },
+            {
+              "id": "action-5",
+              "label": "Vérifier s’il y a un accès Internet dans la mairie",
+              "type": "boolean"
+            },
+            {
+              "id": "action-6",
+              "label": "Demander les jours et horaires d’utilisation",
+              "type": "boolean"
+            },
+            {
+              "id": "action-7",
+              "label": "Demander si un mot de passe est nécessaire",
+              "type": "boolean"
+            },
+            {
+              "id": "action-8",
+              "label": "Acheter le matériel tout de suite",
+              "type": "boolean"
+            },
+            {
+              "id": "action-9",
+              "label": "Vérifier s’il existe déjà un Wi-Fi dans le bâtiment",
+              "type": "boolean"
+            },
+            {
+              "id": "action-10",
+              "label": "Demander s’il existe un coffret / une baie réseau",
+              "type": "boolean"
+            },
+            {
+              "id": "action-11",
+              "label": "Vérifier l’état des murs (épais, cloisons, etc.)",
+              "type": "boolean"
+            },
+            {
+              "id": "action-12",
+              "label": "Choisir l’endroit exact où sera fixé le point d’accès",
+              "type": "boolean"
+            },
+            {
+              "id": "action-13",
+              "label": "Demander qui sera responsable du Wi-Fi dans la mairie",
+              "type": "boolean"
+            },
+            {
+              "id": "action-14",
+              "label": "Demander si le Wi-Fi est pour le public ou pour le personnel",
+              "type": "boolean"
+            },
+            {
+              "id": "action-15",
+              "label": "Choisir le modèle précis du point d’accès",
+              "type": "boolean"
+            },
+            {
+              "id": "action-16",
+              "label": "Vérifier s’il y a assez de prises électriques",
+              "type": "boolean"
+            },
+            {
+              "id": "action-17",
+              "label": "Demander s’il faut un filtrage ou un contrôle d’accès",
+              "type": "boolean"
+            },
+            {
+              "id": "action-18",
+              "label": "Commander le matériel sur Internet",
+              "type": "boolean"
+            },
+            {
+              "id": "action-19",
+              "label": "Faire l’installation tout de suite",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "id": "tri",
+          "title": "Classe les neuf informations",
+          "fields": [
+            {
+              "id": "info-1",
+              "label": "Salle communale de Gravelin-le-Vieux",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-2",
+              "label": "Wi-Fi pour réunions et aide aux devoirs",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-3",
+              "label": "Taille de la salle : 8 m × 6 m",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-4",
+              "label": "Présence d’une prise RJ45 (à vérifier)",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-5",
+              "label": "Nombre d’utilisateurs inconnu",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-6",
+              "label": "Accès Internet à vérifier",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-7",
+              "label": "Règles de sécurité non définies",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-8",
+              "label": "Jours et horaires d’utilisation inconnus",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            },
+            {
+              "id": "info-9",
+              "label": "Existence d’un Wi-Fi déjà en place inconnue",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "Présentation du projet"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "Besoins"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Contraintes"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "Informations manquantes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "constructeur",
+          "title": "Lis la fiche technique",
+          "fields": [
+            {
+              "id": "fiche-1",
+              "label": "Quelle génération de Wi-Fi est indiquée ?",
+              "type": "text"
+            },
+            {
+              "id": "fiche-2",
+              "label": "Quel est le débit théorique à 5 GHz ?",
+              "type": "text"
+            },
+            {
+              "id": "fiche-3",
+              "label": "Quel port relie la borne au réseau ?",
+              "type": "text"
+            },
+            {
+              "id": "fiche-4",
+              "label": "Quelle norme permet de l’alimenter par le câble réseau ?",
+              "type": "text"
+            }
+          ],
+          "resourceIds": [
+            "eap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cahier",
+      "title": "Rédiger le cahier des charges",
+      "activities": [
+        {
+          "id": "projet",
+          "title": "Présentation du projet",
+          "fields": [
+            {
+              "id": "item-1",
+              "label": "Donne un titre au projet.",
+              "type": "text"
+            },
+            {
+              "id": "item-2",
+              "label": "Décris la salle, ses usagers et le problème actuel. Ne propose pas encore de solution.",
+              "type": "textarea"
+            },
+            {
+              "id": "item-3",
+              "label": "Quel est le but principal ?",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "besoins",
+          "title": "Besoins fonctionnels",
+          "fields": [
+            {
+              "id": "item-1",
+              "label": "Que doivent pouvoir faire les usagers ?",
+              "type": "text"
+            },
+            {
+              "id": "item-2",
+              "label": "Combien de personnes se connecteront en même temps ?",
+              "type": "text"
+            },
+            {
+              "id": "item-3",
+              "label": "Quelles zones faut-il couvrir ?",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "contraintes",
+          "title": "Contraintes techniques",
+          "fields": [
+            {
+              "id": "item-1",
+              "label": "Quelles contraintes impose le bâtiment ?",
+              "type": "text"
+            },
+            {
+              "id": "item-2",
+              "label": "Quelles sont les dimensions de la zone à couvrir ?",
+              "type": "text"
+            },
+            {
+              "id": "item-3",
+              "label": "Quels équipements sont déjà sur place ?",
+              "type": "text"
+            },
+            {
+              "id": "item-4",
+              "label": "Qu’est-ce qui peut compliquer l’installation ?",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "ressources",
+          "title": "Ressources nécessaires",
+          "fields": [
+            {
+              "id": "item-1",
+              "label": "Quel matériel principal faut-il prévoir ?",
+              "type": "text"
+            },
+            {
+              "id": "item-2",
+              "label": "De quoi a-t-il besoin pour fonctionner ?",
+              "type": "text"
+            },
+            {
+              "id": "item-3",
+              "label": "Quel outil logiciel serait utile pour les vérifications ?",
+              "type": "text"
+            },
+            {
+              "id": "item-4",
+              "label": "Qui doit intervenir ?",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "reussite",
+          "title": "Critères de réussite",
+          "fields": [
+            {
+              "id": "item-1",
+              "label": "Comment tester le bon fonctionnement du Wi-Fi ?",
+              "type": "textarea"
+            },
+            {
+              "id": "item-2",
+              "label": "Que doivent réussir les usagers sans difficulté ?",
+              "type": "textarea"
+            },
+            {
+              "id": "item-3",
+              "label": "Comment vérifier la sécurité de l’accès ?",
+              "type": "textarea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organiser",
+      "title": "Planifier le projet",
+      "activities": [
+        {
+          "id": "t1",
+          "title": "T1 · Visite sur place et relevé des informations",
+          "fields": [
+            {
+              "id": "chef",
+              "label": "Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "client",
+              "label": "Client",
+              "type": "boolean"
+            },
+            {
+              "id": "technicien",
+              "label": "Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "duree",
+              "label": "Durée estimée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "3 jours"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "title": "T2 · Analyse et préparation de la solution",
+          "fields": [
+            {
+              "id": "chef",
+              "label": "Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "client",
+              "label": "Client",
+              "type": "boolean"
+            },
+            {
+              "id": "technicien",
+              "label": "Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "duree",
+              "label": "Durée estimée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "3 jours"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "title": "T3 · Validation de la solution avec le client",
+          "fields": [
+            {
+              "id": "chef",
+              "label": "Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "client",
+              "label": "Client",
+              "type": "boolean"
+            },
+            {
+              "id": "technicien",
+              "label": "Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "duree",
+              "label": "Durée estimée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "3 jours"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "title": "T4 · Préparation du matériel",
+          "fields": [
+            {
+              "id": "chef",
+              "label": "Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "client",
+              "label": "Client",
+              "type": "boolean"
+            },
+            {
+              "id": "technicien",
+              "label": "Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "duree",
+              "label": "Durée estimée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "3 jours"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "title": "T5 · Installation du matériel",
+          "fields": [
+            {
+              "id": "chef",
+              "label": "Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "client",
+              "label": "Client",
+              "type": "boolean"
+            },
+            {
+              "id": "technicien",
+              "label": "Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "duree",
+              "label": "Durée estimée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "3 jours"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "title": "T6 · Tests et mise en service",
+          "fields": [
+            {
+              "id": "chef",
+              "label": "Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "client",
+              "label": "Client",
+              "type": "boolean"
+            },
+            {
+              "id": "technicien",
+              "label": "Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "duree",
+              "label": "Durée estimée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "3 jours"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calendrier",
+          "title": "Place les tâches en juin 2026",
+          "fields": [
+            {
+              "id": "planning",
+              "label": "Planning des interventions",
+              "type": "text"
+            }
+          ],
+          "resourceIds": [
+            "juin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "title": "Email your supervisor",
+      "activities": [
+        {
+          "id": "email",
+          "title": "Complete the email",
+          "fields": [
+            {
+              "id": "word-1",
+              "label": "Word 1",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            },
+            {
+              "id": "word-2",
+              "label": "Word 2",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            },
+            {
+              "id": "word-3",
+              "label": "Word 3",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            },
+            {
+              "id": "word-4",
+              "label": "Word 4",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            },
+            {
+              "id": "word-5",
+              "label": "Word 5",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            },
+            {
+              "id": "word-6",
+              "label": "Word 6",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            },
+            {
+              "id": "word-7",
+              "label": "Word 7",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            },
+            {
+              "id": "word-8",
+              "label": "Word 8",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "choix-a",
+                  "label": "project"
+                },
+                {
+                  "value": "choix-b",
+                  "label": "missing"
+                },
+                {
+                  "value": "choix-c",
+                  "label": "Wi-Fi"
+                },
+                {
+                  "value": "choix-d",
+                  "label": "document"
+                },
+                {
+                  "value": "choix-e",
+                  "label": "room"
+                },
+                {
+                  "value": "choix-f",
+                  "label": "request"
+                },
+                {
+                  "value": "choix-g",
+                  "label": "needs"
+                },
+                {
+                  "value": "choix-h",
+                  "label": "client"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "eap",
+      "path": "images/eap650.svg",
+      "title": "Fiche constructeur synthétique · EAP650"
+    },
+    {
+      "id": "juin",
+      "path": "planning.json",
+      "title": "Juin 2026 · Jours ouvrés"
+    }
+  ],
+  "modules": [],
+  "host": {
+    "apiVersion": "1",
+    "requiredCapabilities": [
+      "getContext",
+      "loadWork",
+      "saveAnswer",
+      "submitWork"
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "gantt",
+      "type": "component",
+      "version": "1.0.0"
+    }
+  ]
+}

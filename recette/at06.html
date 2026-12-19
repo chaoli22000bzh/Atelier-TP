@@ -1,0 +1,73 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>AT06 · Contrôle de recette D1-01</title>
+<h1>AT06 · Contrôle de recette D1-01</h1>
+<button id="run">Tester sur une copie fictive isolée</button><pre></pre>
+<script type="module">
+const log=text=>document.querySelector("pre").textContent+=text+"\n";
+const check=(value,label)=>{if(!value)throw Error(label);log("PASS "+label)};
+async function wait(read,label){
+  for(let i=0;i<400;i++){
+    const result=read();
+    if(result)return result;
+    await new Promise(resolve=>setTimeout(resolve,100));
+  }
+  throw Error(label+" · "+[...document.querySelectorAll("iframe")].map(f=>f.contentDocument.querySelector("output")?.textContent));
+}
+async function run(){
+  const url="../recette-p2.html?manifest=tp/D1/D1-01/1.0.0/tp.json&generation="+Date.now();
+  async function open(width){
+    const frame=document.createElement("iframe");
+    frame.width=width;frame.height=640;frame.src=url;document.body.append(frame);
+    const doc=await wait(()=>frame.contentDocument.querySelector("iframe:not([inert])")?.contentDocument,"Ouverture");
+    const cell=await wait(()=>doc.querySelector(".c2-gantt__cell"),"Gantt");
+    const host=frame.contentDocument;
+    const state=text=>wait(()=>host.querySelector("output").textContent.includes(text),text);
+    return {frame,doc,host,cell,state};
+  }
+  const a=await open(1160), b=await open(390);
+  const fields=doc=>[...doc.querySelectorAll("[data-tp-field]")];
+  const snapshot=doc=>JSON.stringify(fields(doc).map(n=>n.type==="radio"?n.checked:n.value));
+  const fill=(n,v)=>{n.value=v;n.dispatchEvent(new Event("input",{bubbles:true}))};
+  check(new Set(fields(a.doc).map(n=>n.dataset.tpField)).size===95,"95 références P2");
+  const plan=doc=>doc.querySelector('[data-tp-field$="/planning"]');
+  check(plan(a.doc).value==="","Planning absent au départ");
+  a.cell.click();
+  await a.state("Révision 1");
+  a.cell.click();
+  await a.state("Révision 2");
+  check(JSON.parse(plan(a.doc).value).cells.length===0,"Sélection vidée");
+  a.cell.click();
+  const seen=new Set();
+  for(const n of fields(a.doc)){
+    const ref=n.dataset.tpField;
+    if(seen.has(ref)||n===plan(a.doc)||n.closest(".gap"))continue;
+    seen.add(ref);
+    if(n.type==="radio")n.click();else fill(n,"Essai "+seen.size);
+  }
+  for(const [i,g] of [...a.doc.querySelectorAll(".gap")].entries())g.querySelectorAll("input")[i].click();
+  await a.state("Révision 97");
+  const expected=snapshot(a.doc);
+  fill(fields(b.doc)[0],"Autre fenêtre");
+  await b.state("Conflit");
+  check(b.host.querySelector("#submit").disabled,"Conflit détecté, remise bloquée");
+  a.frame.remove();b.frame.remove();
+  const c=await open(390);
+  await wait(()=>c.cell.getAttribute("aria-pressed")==="true","Restauration Gantt");
+  check(snapshot(c.doc)===expected,"Restauration des 95 réponses et du Gantt à 390 px");
+  check(c.doc.querySelectorAll("#bank .used").length===c.doc.querySelectorAll(".gap").length,"Reprise du courriel");
+  const modal=async selector=>{
+    c.host.querySelector("#submit").click();
+    (await wait(()=>c.host.querySelector(".c2-modal "+selector),"Confirmation C²")).click();
+  };
+  await modal(".btn-secondary");
+  check(!c.host.querySelector("#submit").disabled,"Annulation");
+  await modal(".c2-modal-confirm");
+  await c.state("Lecture seule");
+  c.frame.remove();
+  const d=await open(1160);
+  await d.state("Lecture seule");
+  check(fields(d.doc).every(n=>n.disabled)&&d.cell.disabled&&snapshot(d.doc)===expected,"Remise et verrouillage après reprise");
+  d.frame.remove();
+  log("FIN PASS");
+}
+document.querySelector("#run").onclick=e=>{e.target.disabled=true;run().catch(e=>log("ÉCHEC "+e.message))};
+</script></html>

@@ -1,5 +1,5 @@
 // Adaptateur DOM de recette, générique par référence P2. Pas de service H1 supplémentaire.
-export function bindP2Fields({doc,manifest,onChange}){
+export function bindP2Fields({doc,manifest,onChange,clearButtons=true}){
  const declared=new Map();
  for(const m of manifest.missions)for(const a of m.activities)for(const f of a.fields)declared.set([m.id,a.id,f.id].join("/"),f);
  const groups=new Map();
@@ -27,6 +27,7 @@ export function bindP2Fields({doc,manifest,onChange}){
    const event=radio?"change":"input",handler=()=>{if(radio&&!node.checked)return;onChange(ref,f.type==="boolean"?node.value==="true":node.value)};
    node.addEventListener(event,handler);clean.push(()=>node.removeEventListener(event,handler));
   }
+  if(!clearButtons)continue;
   const b=doc.createElement("button");b.type="button";b.textContent="Effacer la réponse";b.style.cssText="display:block;margin:8px 0 14px;padding:7px;min-height:36px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px";
   const anchor=radio?(nodes.at(-1).closest("fieldset")??nodes.at(-1).parentElement):nodes[0];anchor.after(b);
   b.addEventListener("click",()=>{for(const n of nodes){if(radio)n.checked=false;else n.value="";}onChange(ref,null);});buttons.push(b);

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+<circle cx="158" cy="117" r="105" fill="#184b74"/>
+<path fill="#31789a" d="M5 196Q60 107 164 160Q286 104 352 196Z"/>
+<path d="M58 110H297V198H58" fill="#e1cfb1"/><path fill="#456682" d="M40 118L68 76H276L311 118Z"/>
+<path d="M166 78V13" stroke="white" stroke-width="3"/><path fill="#459af7" d="M168 13h16v26h-16z"/><path fill="white" d="M184 13h16v26h-16z"/><path fill="#ff7465" d="M200 13h16v26h-16z"/>
+<path d="M108 196V99L166 53L224 99V196" fill="#fff5df"/><path d="M94 105L166 49L238 105" fill="none" stroke="#77b8cc" stroke-width="9"/>
+<text x="166" y="115" text-anchor="middle" fill="#103459" font-family="Arial" font-weight="bold" letter-spacing="2">MAIRIE</text>
+<circle cx="166" cy="84" r="11" fill="#103459"/><path d="M166 77v7l6 3M24 199H332" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M144 196v-42a22 22 0 0 1 44 0v42" fill="#1e5372"/>
+<path fill="#204666" d="M67 131h13v23h-13zm0 32h13v23h-13z"/><path fill="#204666" d="M88 131h13v23h-13zm0 32h13v23h-13z"/><path fill="#204666" d="M232 131h13v23h-13zm0 32h13v23h-13z"/><path fill="#204666" d="M254 131h13v23h-13zm0 32h13v23h-13z"/><path fill="#204666" d="M276 131h13v23h-13zm0 32h13v23h-13z"/>
+<g stroke="#86f0dc" fill="none" stroke-width="8" stroke-linecap="round"><path d="M244 33Q287 0 330 33M258 49Q287 27 316 49M274 65Q287 54 300 65"/></g><circle cx="287" cy="78" r="5" fill="#86f0dc"/></svg>

@@ -14,6 +14,11 @@
       "manifest": "tp/D3/D3-TEMOIN/1.0.0/tp.json",
       "description": "Recette native R2D3 N2, ticket escaladé, remise locale fictive.",
       "launch": "at05"
+    },
+    {
+      "manifest": "tp/D1/D1-01/1.0.0/tp.json",
+      "description": "Recette locale avec planning interactif et remise fictive.",
+      "launch": "p2"
     }
   ]
 }

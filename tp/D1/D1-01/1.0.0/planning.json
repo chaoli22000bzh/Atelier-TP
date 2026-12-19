@@ -1,0 +1,119 @@
+{
+  "label": "Juin 2026",
+  "rows": [
+    {
+      "id": "t1",
+      "label": "T1 · Visite sur place et relevé des informations"
+    },
+    {
+      "id": "t2",
+      "label": "T2 · Analyse et préparation de la solution"
+    },
+    {
+      "id": "t3",
+      "label": "T3 · Validation de la solution avec le client"
+    },
+    {
+      "id": "t4",
+      "label": "T4 · Préparation du matériel"
+    },
+    {
+      "id": "t5",
+      "label": "T5 · Installation du matériel"
+    },
+    {
+      "id": "t6",
+      "label": "T6 · Tests et mise en service"
+    }
+  ],
+  "columns": [
+    {
+      "id": "j01",
+      "label": "Lun 1"
+    },
+    {
+      "id": "j02",
+      "label": "Mar 2"
+    },
+    {
+      "id": "j03",
+      "label": "Mer 3"
+    },
+    {
+      "id": "j04",
+      "label": "Jeu 4"
+    },
+    {
+      "id": "j05",
+      "label": "Ven 5"
+    },
+    {
+      "id": "j08",
+      "label": "Lun 8"
+    },
+    {
+      "id": "j09",
+      "label": "Mar 9"
+    },
+    {
+      "id": "j10",
+      "label": "Mer 10"
+    },
+    {
+      "id": "j11",
+      "label": "Jeu 11"
+    },
+    {
+      "id": "j12",
+      "label": "Ven 12"
+    },
+    {
+      "id": "j15",
+      "label": "Lun 15"
+    },
+    {
+      "id": "j16",
+      "label": "Mar 16"
+    },
+    {
+      "id": "j17",
+      "label": "Mer 17"
+    },
+    {
+      "id": "j18",
+      "label": "Jeu 18"
+    },
+    {
+      "id": "j19",
+      "label": "Ven 19"
+    },
+    {
+      "id": "j22",
+      "label": "Lun 22"
+    },
+    {
+      "id": "j23",
+      "label": "Mar 23"
+    },
+    {
+      "id": "j24",
+      "label": "Mer 24"
+    },
+    {
+      "id": "j25",
+      "label": "Jeu 25"
+    },
+    {
+      "id": "j26",
+      "label": "Ven 26"
+    },
+    {
+      "id": "j29",
+      "label": "Lun 29"
+    },
+    {
+      "id": "j30",
+      "label": "Mar 30"
+    }
+  ]
+}
