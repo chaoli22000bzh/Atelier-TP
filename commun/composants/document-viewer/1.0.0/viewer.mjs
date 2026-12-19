@@ -14,8 +14,10 @@ export function createDocumentViewer({ root = document, baseUrl = document.baseU
  };
  function localUrl(raw) {
   if (typeof raw !== 'string' || !raw.trim()) throw new TypeError('Document manquant');
-  const url = new URL(raw, baseUrl), base = new URL(baseUrl);
-  if (!['http:', 'https:'].includes(url.protocol) || url.origin !== base.origin || url.username || url.password)
+  const base = new URL(baseUrl); const decoded = decodeURIComponent(raw); 
+  if (/^(?:[/\\]|[a-z][a-z0-9+.-]*:)/i.test(decoded) || /[?#%\\]/.test(decoded) || decoded.split('/').some(s => s === '..' || s === '.') || raw.includes('%')) throw new TypeError('Chemin document invalide');
+  const url = new URL(raw, baseUrl), packageRoot = new URL('.', base);
+  if (!['http:', 'https:'].includes(url.protocol) || url.origin !== base.origin || !url.pathname.startsWith(packageRoot.pathname) || url.username || url.password)
    throw new TypeError('Document hors origine interdit');
   return url;
  }
@@ -74,7 +76,7 @@ export function createDocumentViewer({ root = document, baseUrl = document.baseU
    pdoc.getElementById('fit').onclick=()=>{factor=1;update();};
    pdoc.getElementById('close').onclick=()=>popup.close();
    popup.addEventListener('keydown',e=>{if(e.key==='Escape')popup.close();});
-   popup.focus();close();
+   close();popup.focus();
   }catch{
    ensureOverlay();message.textContent='La fenêtre indépendante est indisponible. Le document reste accessible ici.';message.hidden=false;closeButton.focus();
   }
