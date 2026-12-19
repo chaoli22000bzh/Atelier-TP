@@ -51,4 +51,5 @@ Destinataires : responsable Atelier-TP, responsable d'intégration C² et auteur
 - Identité des 3 blobs Atelier-TP/C² : PASS.
 - Tests Node (`npm test`) : PASS, dont `tests/document-viewer.test.js`.
 - Tests Playwright M01C T01 à T19 (`tests/playwright/document-viewer.m01c.mjs`, Chromium et Firefox) : **37 PASS, 0 FAIL** ; détail et réserves dans le rapport C² `docs/RAPPORT_R2D_TP_V02_DOCUMENT_VIEWER.md`, section 6.
-- Recette humaine H01 à H05 et NAS : **NON EFFECTUÉES**.
+- Recette humaine H01 à H05 : **validée par Charles** le 19 décembre 2026 (fenêtre indépendante confirmée dans Firefox).
+- NAS : **NON EFFECTUÉ**.
