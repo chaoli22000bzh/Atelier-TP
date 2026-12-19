@@ -1,0 +1,15 @@
+/* C² document-viewer 1.0.0 : couleurs héritées du thème C²/système. */
+.c2-dv-overlay[hidden]{display:none!important}
+.c2-dv-overlay{position:fixed;inset:0;z-index:2147480000;padding:clamp(8px,2vw,24px);background:rgba(0,0,0,.78);display:grid;place-items:center;box-sizing:border-box}
+.c2-dv-frame{display:flex;flex-direction:column;background:var(--panel,var(--card,#fff));color:var(--text,inherit);border-radius:12px;width:min(1200px,100%);height:min(95dvh,100%);min-height:180px;overflow:hidden;box-shadow:0 12px 45px #0008}
+.c2-dv-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-bottom:1px solid currentColor}
+.c2-dv-controls button{border:1px solid currentColor;border-radius:6px;padding:.5rem .7rem;background:transparent;color:inherit;cursor:pointer}
+.c2-dv-controls button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.c2-dv-controls output{min-width:55px;text-align:center;font-variant-numeric:tabular-nums}
+.c2-dv-close{margin-left:auto}
+.c2-dv-status{margin:0;padding:8px 12px}
+.c2-dv-viewport{flex:1;min-height:0;overflow:auto;text-align:center;background:var(--surface,#e8ebef)}
+.c2-dv-viewport img{max-width:none;width:100%;height:auto;object-fit:contain;display:inline-block}
+@media (prefers-color-scheme:dark){.c2-dv-frame{background:var(--panel,var(--card,#222936));color:var(--text,#f4f6fb)}.c2-dv-viewport{background:var(--surface,#131720)}}
+@media(max-width:600px){.c2-dv-overlay{padding:0}.c2-dv-frame{height:100dvh;border-radius:0}.c2-dv-controls{gap:4px;padding:8px}.c2-dv-controls button{padding:.45rem}.c2-dv-close{margin-left:0}}
+@media print{.c2-dv-overlay{display:none!important}}
