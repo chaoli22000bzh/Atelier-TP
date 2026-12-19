@@ -87,7 +87,7 @@ export function mountGantt({ root, field, rows, columns, label = 'Planning des i
   table.addEventListener('pointerup', finish, { signal: abort.signal });
   table.addEventListener('pointercancel', e => finish(e, true), { signal: abort.signal });
   table.addEventListener('lostpointercapture', e => finish(e, true), { signal: abort.signal });
-  table.addEventListener('click', event => { if (event.detail !== 0 || disabled) return; const cell = event.target.closest('.c2-gantt__cell'); if (cell && buttons.get(key(cell.dataset.row, cell.dataset.column)) === cell && toggle(cell)) commit(); }, { signal: abort.signal });
+  table.addEventListener('click', event => { if ((event instanceof PointerEvent && event.pointerType) || event.detail !== 0 || disabled) return; const cell = event.target.closest('.c2-gantt__cell'); if (cell && buttons.get(key(cell.dataset.row, cell.dataset.column)) === cell && toggle(cell)) commit(); }, { signal: abort.signal });
   const restore = (value = field.value, { absent = false } = {}) => {
     if (gesture) gesture = null;
     if (absent) { selected.clear(); render(); showError(''); return true; }
