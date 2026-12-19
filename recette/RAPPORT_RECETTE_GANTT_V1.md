@@ -32,3 +32,11 @@ Ces contrôles de navigateur utilisent le code du composant chargé directement 
 ## Correction des confirmations du banc
 
 Les trois confirmations natives (changement de génération avec modifications, relecture avec modifications, remise fictive) utilisent désormais `confirmC2` et la feuille de style officielle de la distribution R2D3 30.1.0, comme AT05. Aucun dialogue natif de secours : une indisponibilité du module interrompt l'opération et affiche une erreur. La dépendance concerne uniquement le banc de recette, pas la bibliothèque Gantt. Contrôle statique effectué ; validation navigateur des boutons Annuler/Confirmer et des thèmes encore à réaliser.
+
+## Résultats complémentaires du 19 décembre 2026
+
+Candidat technique `8a0009dc4460efa62ddf765e2a839fa7ea76fc3c` : [CI 50479290200](https://github.com/chaoli22000bzh/Atelier-TP/actions/runs/50479290200) terminée success ; étapes Node (Gantt, P2, AT04, AT05) et Chromium banc complet success, vérifiées via API GitHub. Publication temporaire isolée sur main au commit `4b240f78e0355073aafcdbb013c33dd68071a6f5` : répertoire recette-gantt-8a0009dc, chemins relatifs adaptés pour ce banc uniquement.
+
+Recette humaine : H01 balayage souris sélection/désélection PASS ; H02 sauvegarde et actualisation PC PASS ; H03 annulation modale C² PASS ; H04 remise fictive et lecture seule PASS ; H05 thème clair PC PASS ; H06 balayage tactile smartphone sombre PASS ; H07 sauvegarde et actualisation smartphone PASS. Les sept résultats ont été explicitement validés par l'enseignant.
+
+Recette Atelier-TP terminée, candidat soumis au coordinateur pour validation formelle. Aucune fusion du composant dans main ni intégration D1-01 autorisée à ce stade. Résolution locale de la dépendance et fonctionnement hors Internet sur C² réel restent du ressort de l'intégration C². Nettoyage du répertoire temporaire après arbitrage.
