@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DV-TEMOIN · Visualiseur documentaire</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><p>DV-TEMOIN · V1.0.0 · paquet fictif de recette</p><h1>Témoin de recette du visualiseur documentaire</h1></header>
+<section><h2>Mission 1 : consulter la documentation</h2>
+<aside class="documentation"><h3>Documentation à consulter</h3><ul>
+<li><button type="button" class="miniature" data-c2-document="annexes/schema-reseau.webp" data-c2-title="Schéma réseau fictif" aria-label="Agrandir le schéma réseau fictif"><img src="annexes/schema-reseau.webp" alt=""><span>Schéma réseau fictif<small>Adresses et liaisons</small></span></button></li>
+<li><button type="button" class="miniature" data-c2-document="annexes/plan-baie.webp" data-c2-title="Plan de baie fictif" aria-label="Agrandir le plan de baie fictif"><img src="annexes/plan-baie.webp" alt=""><span>Plan de baie fictif<small>Document vertical</small></span></button></li>
+</ul></aside>
+<h3>Question 1 · Relever les informations</h3>
+<label for="routeur"><strong>Quelle est l'adresse du routeur R1 ?</strong></label><input id="routeur" type="text" data-tp-field="consulter/releve/routeur">
+<label for="constat"><strong>Décrivez la liaison entre SW1 et R1.</strong></label><textarea id="constat" rows="4" data-tp-field="consulter/releve/constat"></textarea>
+<fieldset><legend><strong>Type de liaison entre SW1 et R1</strong></legend><label><input type="radio" name="liaison" value="cuivre" data-tp-field="consulter/releve/liaison"> Cuivre</label><label><input type="radio" name="liaison" value="fibre" data-tp-field="consulter/releve/liaison"> Fibre</label></fieldset>
+</section>
+<section class="controles"><h2>Contrôles techniques de recette (refus attendus)</h2><p>Chaque bouton doit afficher un message d'indisponibilité, sans ouvrir de ressource.</p>
+<button type="button" data-c2-document="annexes/absent.webp" data-c2-title="Document absent">Document absent</button>
+<button type="button" data-c2-document="../../index.html" data-c2-title="Chemin interdit">Chemin hors paquet</button>
+<button type="button" data-c2-document="https://example.com/schema.webp" data-c2-title="URL externe">URL externe</button>
+<button type="button" data-c2-document="annexes/schema-reseau.png" data-c2-title="Format non WebP">Format non WebP</button>
+</section>
+</main></body></html>

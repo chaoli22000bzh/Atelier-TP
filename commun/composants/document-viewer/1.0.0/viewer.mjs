@@ -7,7 +7,7 @@ export function createDocumentViewer({ root = document, baseUrl = document.baseU
  const handler = event => {
   if (event.key === 'Escape' && overlay && !overlay.hidden) { event.preventDefault(); close(); }
   if (event.key !== 'Tab' || !overlay || overlay.hidden) return;
-  const buttons = [...overlay.querySelectorAll('button:not([disabled])')];
+  const buttons = [...overlay.querySelectorAll('button:not([disabled]),.c2-dv-viewport')];
   const first = buttons[0], last = buttons[buttons.length-1];
   if (event.shiftKey && doc.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && doc.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -21,8 +21,9 @@ export function createDocumentViewer({ root = document, baseUrl = document.baseU
    throw new TypeError('Document hors origine interdit');
   return url;
  }
- function button(label, fn, className = '') {
+ function button(label, fn, className = '', name = '') {
   const b = doc.createElement('button'); b.type = 'button'; b.textContent = label;
+  if (name) { b.setAttribute('aria-label', name); b.title = name; }
   if (className) b.className = className; b.addEventListener('click', fn); return b;
  }
  function ensureOverlay() {
@@ -33,10 +34,12 @@ export function createDocumentViewer({ root = document, baseUrl = document.baseU
   const frame = doc.createElement('div'); frame.className = 'c2-dv-frame';
   const controls = doc.createElement('div'); controls.className = 'c2-dv-controls';
   display = doc.createElement('output'); display.textContent = '100 %';
-  controls.append(button('−',()=>setZoom(zoom/1.3)),display,button('+',()=>setZoom(zoom*1.3)),button('Ajuster',()=>setZoom(1)),button('Fenêtre indépendante',independent),closeButton=button('Fermer',close,'c2-dv-close'));
+  controls.append(button('−',()=>setZoom(zoom/1.3),'','Réduire'),display,button('+',()=>setZoom(zoom*1.3),'','Agrandir'),button('Ajuster',()=>setZoom(1)),button('Fenêtre indépendante',independent),closeButton=button('Fermer',close,'c2-dv-close'));
   message = doc.createElement('p'); message.className = 'c2-dv-status'; message.setAttribute('role','status'); message.hidden = true;
-  const viewport = doc.createElement('div'); viewport.className = 'c2-dv-viewport';
+  const viewport = doc.createElement('div'); viewport.className = 'c2-dv-viewport'; viewport.tabIndex = 0;
+  viewport.setAttribute('aria-label','Document, défilement au clavier par les flèches');
   picture = doc.createElement('img'); picture.alt = 'Document agrandi'; picture.draggable = false; viewport.append(picture);
+  picture.addEventListener('error',()=>{if(picture.getAttribute('src')){message.textContent='Ce document est indisponible ou non autorisé.';message.hidden=false;}});
   viewport.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.12:0.89));},{passive:false});
   frame.append(controls,message,viewport);overlay.append(frame);doc.body.append(overlay);
   overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
@@ -67,9 +70,12 @@ export function createDocumentViewer({ root = document, baseUrl = document.baseU
    const popup=win.open('','c2_document_viewer_v1','popup=yes,width='+width+',height='+height+',resizable=yes,scrollbars=yes');
    if(!popup||popup.closed)throw new Error('blocked');
    popup.document.open();
-   popup.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Document C²</title><style>body{margin:0;background:#171b22;color:white;font:16px system-ui}header{position:sticky;top:0;background:#252b36;padding:.7rem;display:flex;gap:.5rem;align-items:center}button{padding:.5rem}main{overflow:auto;height:calc(100vh - 65px);text-align:center}img{max-width:none;width:100%;height:auto}output{min-width:4rem;text-align:center}</style></head><body><header><button id="minus">−</button><output id="percent">100 %</output><button id="plus">+</button><button id="fit">Ajuster</button><button id="close">Fermer</button></header><main><img id="image" alt="Document agrandi"></main></body></html>');
+   popup.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Document C²</title><style>body{margin:0;font:16px system-ui}header{position:sticky;top:0;padding:.7rem;display:flex;gap:.5rem;align-items:center;border-bottom:1px solid currentColor}button{padding:.5rem;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit}main{overflow:auto;height:calc(100vh - 65px);text-align:center}img{max-width:none;width:100%;height:auto}output{min-width:4rem;text-align:center}</style></head><body><header><button id="minus" aria-label="Réduire" title="Réduire">−</button><output id="percent">100 %</output><button id="plus" aria-label="Agrandir" title="Agrandir">+</button><button id="fit">Ajuster</button><button id="close">Fermer</button></header><main><img id="image" alt="Document agrandi"></main></body></html>');
    popup.document.close();
    const pdoc=popup.document,image=pdoc.getElementById('image');image.src=src;image.alt=picture.alt;
+   const frameStyle=win.getComputedStyle(overlay.firstChild),viewStyle=win.getComputedStyle(picture.parentNode);
+   pdoc.documentElement.style.colorScheme=win.getComputedStyle(doc.documentElement).colorScheme;
+   pdoc.body.style.color=frameStyle.color;pdoc.body.style.background=viewStyle.backgroundColor;pdoc.querySelector('header').style.background=frameStyle.backgroundColor;
    let factor=1;function update(){image.style.width=factor*100+'%';pdoc.getElementById('percent').textContent=Math.round(factor*100)+' %';}
    pdoc.getElementById('minus').onclick=()=>{factor=clamp(factor/1.3,.5,6);update();};
    pdoc.getElementById('plus').onclick=()=>{factor=clamp(factor*1.3,.5,6);update();};

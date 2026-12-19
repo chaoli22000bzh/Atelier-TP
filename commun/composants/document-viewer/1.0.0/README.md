@@ -10,7 +10,7 @@ Balisage portable d'une annexe : `<button type="button" data-c2-document="annexe
 
 ## Fonctionnement
 
-Zoom borné 50 à 600 %, ajustement, molette, fermeture par bouton, fond ou Escape, restitution du focus et tabulation contenue dans le dialogue. Fenêtre indépendante réutilisable, déplaçable et redimensionnable lorsque le navigateur le permet. Si elle est bloquée, le dialogue demeure ouvert. Affichage adaptable PC, tablette, smartphone et clair/sombre. Aucun rechargement du TP, aucune modification ou sauvegarde des réponses, aucune nouvelle méthode P2/H1. Images WebP seulement, sur la même origine et confinées à la racine du paquet. Aucun CDN obligatoire.
+Zoom borné 50 à 600 %, ajustement, molette, fermeture par bouton, fond ou Escape, restitution du focus et tabulation contenue dans le dialogue. La zone du document est atteignable par Tab et défilable par les flèches ; les boutons − et + sont nommés « Réduire » et « Agrandir ». Un document absent affiche un message explicite. Fenêtre indépendante réutilisable, déplaçable et redimensionnable lorsque le navigateur le permet ; elle reprend les couleurs du dialogue, donc le thème clair ou sombre de l'hôte. Si elle est bloquée, le dialogue demeure ouvert. Affichage adaptable PC, tablette, smartphone et clair/sombre. Aucun rechargement du TP, aucune modification ou sauvegarde des réponses, aucune nouvelle méthode P2/H1. Images WebP seulement, sur la même origine et confinées à la racine du paquet. Aucun CDN obligatoire.
 
 Limites : les documents PDF restent à ouvrir comme ressources natives par l'hôte ; le composant ne les interprète pas. Certains navigateurs transforment la fenêtre indépendante en onglet ; sa forme matérielle n'est pas garantie. Test humain et recette NAS non encore réalisés.
 
@@ -29,4 +29,6 @@ Limites : les documents PDF restent à ouvrir comme ressources natives par l'hô
 5. Contrôler absence d'accès externe, refus d'une ressource non-WebP et résolution locale hors Internet.
 6. Recetter l'intégration Atelier et le NAS C² avec la même version et les mêmes empreintes.
 
-Statut : composant candidat publié en branche, non intégré à un TP et non qualifié NAS.
+Atelier-TP : registre `assets/js/composants-p2.mjs` et initialisation par `mountHostComponents` (voir `docs/INTEGRATION_DOCUMENT_VIEWER_1_0_0.md`).
+
+Statut : composant candidat publié en branche, intégré au résolveur Atelier-TP sur branche, non intégré à un TP, recette automatisée et humaine en attente, non qualifié NAS.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recette · Visualiseur documentaire C² 1.0.0</title>
+<link rel="stylesheet" href="../../assets/css/atelier.css">
+<style>
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--bord);font-size:14px}
+header a{color:var(--accent);padding:6px 0}
+output{flex:1 1 190px}
+select,button{font:inherit;min-height:36px}
+details{padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--bord);font-size:14px}
+details li{margin:4px 0}
+iframe{flex:1;width:100%;border:0;min-height:70vh}
+</style>
+<header>
+ <a href="../../">Atelier C²</a>
+ <strong>Recette · document-viewer 1.0.0</strong>
+ <output id="state" role="status">Ouverture…</output>
+ <label>Thème <select id="theme"><option value="">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
+ <button id="reset" type="button">Nouvelle copie fictive</button>
+</header>
+<details open>
+ <summary><strong>Recette humaine H01 à H05</strong></summary>
+ <ol>
+  <li><strong>H01 · PC, thème clair</strong> : choisir « Clair », agrandir le schéma, utiliser −, +, Ajuster et la molette, puis fermer par le bouton, par un clic sur le fond et par Échap. Le focus revient sur la miniature.</li>
+  <li><strong>H02 · PC, thème sombre</strong> : choisir « Sombre » et refaire H01 ; le visualiseur et la fenêtre indépendante sont sombres et lisibles.</li>
+  <li><strong>H03 · Fenêtre indépendante</strong> : cliquer « Fenêtre indépendante », déplacer et redimensionner la fenêtre (ou la placer sur un deuxième écran), consulter tout en répondant dans le TP. Si le navigateur bloque la fenêtre, le message de repli apparaît et le document reste lisible.</li>
+  <li><strong>H04 · Conservation des réponses</strong> : saisir les trois réponses, attendre « Révision 3 », consulter les deux documents, puis recharger la page : les réponses sont identiques.</li>
+  <li><strong>H05 · Tablette et smartphone</strong> : ouvrir cette même adresse, agrandir chaque document, zoomer, faire défiler, fermer ; les commandes restent visibles et utilisables au doigt.</li>
+ </ol>
+ <p>Paquet et données fictifs, enregistrés uniquement dans ce navigateur. La section « Contrôles techniques » du paquet doit afficher un refus pour chaque bouton.</p>
+</details>
+<iframe title="Paquet de recette DV-TEMOIN"></iframe>
+<script type="module" src="recette.mjs?v=1"></script>
+</html>

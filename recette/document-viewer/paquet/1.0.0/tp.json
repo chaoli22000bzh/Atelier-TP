@@ -1,0 +1,80 @@
+{
+  "format": "c2-tp",
+  "schemaVersion": 1,
+  "id": "DV-TEMOIN",
+  "version": "1.0.0",
+  "title": "Témoin de recette du visualiseur documentaire",
+  "family": "R1",
+  "entry": "index.html",
+  "missions": [
+    {
+      "id": "consulter",
+      "title": "Consulter la documentation",
+      "activities": [
+        {
+          "id": "releve",
+          "title": "Relever les informations",
+          "resourceIds": [
+            "schema",
+            "baie"
+          ],
+          "fields": [
+            {
+              "id": "routeur",
+              "type": "text",
+              "label": "Adresse du routeur"
+            },
+            {
+              "id": "constat",
+              "type": "textarea",
+              "label": "Constat"
+            },
+            {
+              "id": "liaison",
+              "type": "singleChoice",
+              "label": "Liaison entre SW1 et R1",
+              "options": [
+                {
+                  "value": "cuivre",
+                  "label": "Cuivre"
+                },
+                {
+                  "value": "fibre",
+                  "label": "Fibre"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "schema",
+      "path": "annexes/schema-reseau.webp",
+      "title": "Schéma réseau fictif"
+    },
+    {
+      "id": "baie",
+      "path": "annexes/plan-baie.webp",
+      "title": "Plan de baie fictif"
+    }
+  ],
+  "modules": [],
+  "host": {
+    "apiVersion": "1",
+    "requiredCapabilities": [
+      "getContext",
+      "loadWork",
+      "saveAnswer"
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "document-viewer",
+      "type": "component",
+      "version": "1.0.0"
+    }
+  ]
+}

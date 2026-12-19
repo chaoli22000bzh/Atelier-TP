@@ -1,5 +1,5 @@
 import {catalogueEntries,validateManifest,checkLocation,safePath,resourcePaths} from "./p2.js";
-import {resolveComponents} from "./composants-p2.mjs";
+import {resolveComponents,mountHostComponents} from "./composants-p2.mjs";
 import {createRecipeTransport} from "../../commun/hote/transport-recette.mjs";
 import {createIndexedRecipeStore} from "../../commun/hote/stockage-recette.mjs";
 import {createTpHost} from "../../commun/hote/ctp-host-h1.mjs";
@@ -141,6 +141,8 @@ async function start() {
   if (!context.ok) throw Error(context.message);
   const components=resolveComponents(manifest,context.data.capabilities);
   const doc=await mount(manifest,new URL(entry.manifest,location.href),components);
+  const viewers=await mountHostComponents({doc,packageBase:new URL(entry.manifest,location.href),components});
+  window.addEventListener("pagehide",event=>{if(!event.persisted)viewers.destroy();});
   const work=await host.loadWork();
   if (!work.ok) throw Error(work.message);
   document.title=manifest.id+" · "+manifest.title;

@@ -4,7 +4,7 @@
 .c2-dv-frame{display:flex;flex-direction:column;background:var(--panel,var(--card,#fff));color:var(--text,inherit);border-radius:12px;width:min(1200px,100%);height:min(95dvh,100%);min-height:180px;overflow:hidden;box-shadow:0 12px 45px #0008}
 .c2-dv-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-bottom:1px solid currentColor}
 .c2-dv-controls button{border:1px solid currentColor;border-radius:6px;padding:.5rem .7rem;background:transparent;color:inherit;cursor:pointer}
-.c2-dv-controls button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.c2-dv-controls button:focus-visible,.c2-dv-viewport:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 .c2-dv-controls output{min-width:55px;text-align:center;font-variant-numeric:tabular-nums}
 .c2-dv-close{margin-left:auto}
 .c2-dv-status{margin:0;padding:8px 12px}
