@@ -1,0 +1,20 @@
+name: Recette Gantt
+on:
+  push:
+    branches: [feat/gantt-1.0.0]
+jobs:
+  recette:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: chaoli22000bzh/R2D3
+          ref: 30d76a977fdcc6c2a80c34c214b693e53d09296a
+          path: r2d3-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/gantt.test.js tests/p2.test.js tests/at04.test.js tests/at05.test.js
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tests/browser-gantt-banc.mjs
