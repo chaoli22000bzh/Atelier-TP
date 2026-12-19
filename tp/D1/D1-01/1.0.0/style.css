@@ -41,3 +41,9 @@ article select{margin:.22rem 0}main>p{padding:0 .6rem}
 
 .gap button[data-swap]{outline:3px solid #d78014}
 
+#planning{min-width:0;max-width:100%;padding:.65rem}
+#planning .c2-gantt__title{display:block}
+@media(max-width:480px){#planning{padding:.35rem;margin-inline:0}h2{overflow-wrap:anywhere}}
+@media(max-width:600px){
+  #planning .c2-gantt__table tbody th{min-width:6.5rem;max-width:7rem;font-size:.9rem;overflow-wrap:anywhere;line-height:1.3}
+}
