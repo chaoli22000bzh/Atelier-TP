@@ -3,7 +3,7 @@ import {resolveComponents} from "./composants-p2.mjs";
 import {createRecipeTransport} from "../../commun/hote/transport-recette.mjs";
 import {createIndexedRecipeStore} from "../../commun/hote/stockage-recette.mjs";
 import {createTpHost} from "../../commun/hote/ctp-host-h1.mjs";
-import {bindP2Fields} from "../../commun/hote/liaison-p2-recette.mjs";
+import {bindP2Fields} from "../../commun/hote/liaison-p2-recette.mjs?v=at06-1";
 
 const frame = document.querySelector("iframe");
 const submit = document.querySelector("#submit"), recover = document.querySelector("#recover");
