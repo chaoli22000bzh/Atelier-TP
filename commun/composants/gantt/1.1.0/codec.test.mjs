@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {encodeCells,decodeCells,encodePlanning,decodePlanning} from './codec.mjs';
+const r=[{id:'a',label:'A'},{id:'b',label:'B'}], c=[{id:'j1',label:'1'},{id:'j2',label:'2'}], o={mode:'tasks',tasks:['T1','T2']};
+test('V1 identique',()=>assert.equal(encodePlanning([['b','j2'],['a','j1']],r,c),encodeCells([['b','j2'],['a','j1']],r,c)));
+test('V1 lecture',()=>assert.deepEqual(decodePlanning(encodeCells([['a','j1']],r,c),r,c),[['a','j1']]));
+test('V2 tri et restauration',()=>assert.deepEqual(decodePlanning(encodePlanning([['b','j2','T2'],['a','j1','T1']],r,c,o),r,c,o),[['a','j1','T1'],['b','j2','T2']]));
+for(const [name,cells,opts] of [['doublon',[['a','j1','T1'],['a','j1','T2']],o],['tâche inconnue',[['a','j1','T3']],o],['colonne verrouillée',[['a','j1','T1']],{...o,lockedColumns:['j1']}],['ligne inconnue',[['z','j1','T1']],o],['longueur V2',[['a','j1']],o],['longueur V1',[['a','j1','T1']],{}]]) test(name,()=>assert.throws(()=>encodePlanning(cells,r,c,opts)));
+test('restauration verrouillée',()=>assert.throws(()=>decodePlanning(encodePlanning([['a','j1','T1']],r,c,o),r,c,{...o,lockedColumns:['j1']})));
+test('pas de conversion implicite',()=>assert.throws(()=>decodePlanning(encodeCells([['a','j1']],r,c),r,c,o)));
+test('V1 historique inchangé',()=>assert.deepEqual(decodeCells(encodeCells([['a','j1']],r,c),r,c),[['a','j1']]));
