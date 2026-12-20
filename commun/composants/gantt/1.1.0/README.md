@@ -1,6 +1,6 @@
-# Gantt mutualisé C² 1.1.0 (candidat)
+# Gantt mutualisé C² 1.1.0
 
-Référentiel unique C² V1.2, arbitrage du 19 décembre 2026 (`b76d9a1c`). Ce répertoire contient uniquement le composant commun et son contrat ; les TP, le transport H1 et les corrigés ne sont pas inclus.
+Référentiel unique C² V1.4, arbitrage du 19 décembre 2026 (`b76d9a1c`). Ce répertoire contient uniquement le composant commun et son contrat ; les TP, le transport H1 et les corrigés ne sont pas inclus.
 
 ## Déclaration P2
 
@@ -43,7 +43,19 @@ Les boutons de grille sont utilisables au clic, balayage continu tactile/souris 
 
 ## Recette
 
-Le banc séparé `recette/gantt/` exerce les six services existants via l'adaptateur générique P2 et le transport IndexedDB **fictif**. Il ne prouve pas une intégration effective de C² ou du NAS. Tests de codec via `node --test tests/gantt.test.js`, vérification humaine PC/smartphone clair/sombre et navigation clavier avant validation définitive. Les fichiers versionnés dans ce dossier ne doivent pas être modifiés après leur validation ; publier une nouvelle version pour tout changement ultérieur.
+- Node : 12/12 PASS.
+- Chromium : 24/24 PASS, thèmes clair et sombre.
+- Recette humaine : 8/8 PASS.
+- Banc autonome : recette.html, sans transport H1.
+- Conformité C² V1.4 validée.
+- Publication définitive validée le 20 décembre 2026.
+- Fonctionnement sur NAS réel restant à recetter.
 
-## Évolution 1.1.0 (candidat)
-Déclarer la dépendance exacte 1.1.0. Les options supplémentaires de mountGantt sont `mode: 'tasks'`, `tasks: ['T1','T2']`, `lockedColumns: ['j03']`. Sans options, mode coches V1. Le mode tâches exige un choix préalable ; Effacer est un outil explicite. V2 : `{"format":"c2-gantt-cells","version":2,"cells":[["tech","j01","T1"]]}`. Les formats ne sont pas convertis. Une restauration incompatible bloque la saisie jusqu'à restauration valide ; la valeur source est préservée. Aucun changement H1. Tests : `node --test codec.test.mjs`. La recette navigateur reste à exécuter (navigation Chromium bloquée par la politique de l'environnement de développement). La page recette.html est un banc autonome sans transport H1.
+Les résultats détaillés figurent dans
+recette/RAPPORT_RECETTE_GANTT_V1.1.0.md du dépôt Atelier-TP.
+
+Les fichiers exécutables sont figés.
+Toute évolution fonctionnelle nécessite une nouvelle version.
+
+## Évolution 1.1.0
+Déclarer la dépendance exacte 1.1.0. Les options supplémentaires de mountGantt sont `mode: 'tasks'`, `tasks: ['T1','T2']`, `lockedColumns: ['j03']`. Sans options, mode coches V1. Le mode tâches exige un choix préalable ; Effacer est un outil explicite. V2 : `{"format":"c2-gantt-cells","version":2,"cells":[["tech","j01","T1"]]}`. Les formats ne sont pas convertis. Une restauration incompatible bloque la saisie jusqu'à restauration valide ; la valeur source est préservée. Aucun changement H1. Tests : `node --test codec.test.mjs`. Recette Chromium : 24/24 PASS. Recette humaine : 8/8 PASS. La page recette.html est un banc autonome sans transport H1.
