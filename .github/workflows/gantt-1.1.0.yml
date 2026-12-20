@@ -1,6 +1,7 @@
 ﻿name: Gantt 1.1.0 Chromium
 on:
-  workflow_dispatch:
+  push:
+    branches: [feat/gantt-1.1.0]
 jobs:
   recette:
     runs-on: ubuntu-latest
@@ -14,3 +15,4 @@ jobs:
       - run: |
           python3 -m http.server 8000 &
           npx playwright test tests/gantt-1.1.0.spec.mjs --workers=1
+
