@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-20T11:11:13.527Z",
+  "scope": "Outlook adapter G6 / distribution 30.1.0 / simulated mail / no NAS",
+  "requests": [
+    "http://127.0.0.1:51000/consumer.html",
+    "http://127.0.0.1:51000/dist/src/outlook.css",
+    "http://127.0.0.1:51000/dist/src/shared-ui/v1/buttons.css",
+    "http://127.0.0.1:51000/dist/src/shared-ui/v1/button-feedback.js",
+    "http://127.0.0.1:51000/dist/scenarios/atelier-mail-v1.json",
+    "http://127.0.0.1:51000/dist/adapters/mail-outlook-adapter.js",
+    "http://127.0.0.1:51000/dist/src/mail-core.js",
+    "http://127.0.0.1:51000/dist/src/outlook.js",
+    "http://127.0.0.1:51000/dist/src/mail-network-client-v1.js?v=1.0.0",
+    "http://127.0.0.1:51000/dist/src/c2-modal-v1.js?v=1.0.0",
+    "http://127.0.0.1:51000/dist/src/assets/pepette.webp"
+  ],
+  "external": [],
+  "errors": [],
+  "httpErrors": [],
+  "failed": [],
+  "checks": [
+    "manifest PASS",
+    "account PASS",
+    "read PASS",
+    "injected reception PASS",
+    "send and self reception PASS"
+  ],
+  "proxyDenied": [
+    "edge.microsoft.com:443",
+    "edge.microsoft.com:443",
+    "www.bing.com:443",
+    "arc.msn.com:443",
+    "edge.microsoft.com:443"
+  ],
+  "pass": true,
+  "head": "b6b3ff0661690467e74919135bae925d2adced8e",
+  "manifest": "feb026cd28fcd7710ba185f6a8e1a01b306339a7d46b8e460a7ee975df9b391e",
+  "browser": "159.0.4402.72"
+}

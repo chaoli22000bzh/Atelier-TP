@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-20T11:03:53.252Z",
+  "scope": "Atelier-TP / R2D3 30.1.0; hote simule, pas de NAS ni PHP",
+  "runs": [
+    {
+      "name": "Visualiseur",
+      "requests": [
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/",
+        "http://127.0.0.1:57908/Atelier-TP/assets/css/atelier.css",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/recette.mjs?v=2",
+        "http://127.0.0.1:57908/Atelier-TP/assets/js/p2.js",
+        "http://127.0.0.1:57908/Atelier-TP/assets/js/composants-p2.mjs",
+        "http://127.0.0.1:57908/Atelier-TP/commun/hote/transport-recette.mjs",
+        "http://127.0.0.1:57908/Atelier-TP/commun/hote/stockage-recette.mjs",
+        "http://127.0.0.1:57908/Atelier-TP/commun/hote/ctp-host-h1.mjs",
+        "http://127.0.0.1:57908/Atelier-TP/commun/hote/liaison-p2-recette.mjs",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/paquet/1.0.0/tp.json",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/paquet/1.0.0/index.html",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/paquet/1.0.0/style.css",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/paquet/1.0.0/annexes/schema-reseau.webp",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/paquet/1.0.0/annexes/plan-baie.webp",
+        "http://127.0.0.1:57908/Atelier-TP/commun/composants/document-viewer/1.0.0/viewer.css",
+        "http://127.0.0.1:57908/Atelier-TP/commun/composants/document-viewer/1.0.0/viewer.mjs",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/paquet/1.0.0/annexes/schema-reseau.webp",
+        "http://127.0.0.1:57908/Atelier-TP/recette/document-viewer/paquet/1.0.0/annexes/plan-baie.webp"
+      ],
+      "external": [],
+      "errors": [],
+      "httpErrors": [],
+      "failed": [],
+      "manual": "PASS",
+      "detached": []
+    }
+  ],
+  "browser": "159.0.4402.72",
+  "proxyDenied": [
+    "edge.microsoft.com:443",
+    "edge.microsoft.com:443",
+    "www.bing.com:443",
+    "edge.microsoft.com:443",
+    "edge.microsoft.com:443",
+    "www.bing.com:443",
+    "edge-consumer-static.azureedge.net:443"
+  ]
+}
