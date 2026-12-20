@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><div id="root"></div><input hidden type="text" data-tp-field="m/a/p" id="field"><script type="module">
+import {mountGantt} from './gantt.mjs';
+window.setup=(mode='tasks',value='')=>{window.g?.destroy();field.value=value;window.events=0;field.onchange=()=>events++;window.g=mountGantt({root,field,rows:[{id:'tech',label:'Technicien'}],columns:[1,2,3,4].map(n=>({id:'j'+n,label:String(n)})),mode,tasks:['T1','T2'],lockedColumns:['j3']});};setup();
+</script>
