@@ -1,6 +1,6 @@
 # Guide unique de fabrication des TP C²
 
-Version 1.0.1 — consolidée sur le contrat RC3 transmis par Integration-02, soumise à validation finale du superviseur. Complète le référentiel C² V1.4 sans le remplacer.
+Version 1.0.2 — évolution documentaire validée par Charles et C2 normalisation TP (A02, A04, A05). Complète le référentiel C² V1.4 sans le remplacer.
 
 ## 1. Responsabilités
 Atelier-TP produit le scénario, les champs P2, les associations pédagogiques, les dépendances et le corrigé. Integration-02 assure l'importation générique, la résolution locale, la préparation professeur, la persistance, la notation et les historiques. Aucun traitement spécifique à D1-01.
@@ -63,8 +63,12 @@ Référence stable mission/activité/champ, unique, limitée à 80 caractères. 
 <textarea data-tp-field="besoins/projet/objectif"></textarea>
 ```
 
+Les questions sont numérotées de manière continue sur tout le TP, sans remise à zéro entre les missions. Cette numérotation est uniquement visuelle : les identifiants P2 et les références associées restent inchangés.
+
+Conserver intégralement les possibilités de réponse du document pédagogique original, y compris les choix incorrects. Un élève doit pouvoir se tromper.
+
 ## 5. Présentation
-Bandeau et image WebP locale. Contexte ouvert au premier accès (contexte commun puis spécifique). Message de Camille si prévu, puis missions. Un titre par accordéon, largeur uniforme, fermeture du précédent à l'ouverture du suivant. Reprise de la dernière mission par copie via M02, sans stockage concurrent. Thèmes clair et sombre, PC, durée cible 2 h. Nombre de missions adapté au scénario ; pour D1, maquette de référence avec trois missions techniques puis Mail à Josh.
+Bandeau et image WebP locale. La largeur de l’image d’accueil est alignée sur celle des accordéons, sans déformation et avec conservation des proportions originales. Contexte ouvert au premier accès (contexte commun puis spécifique). Message de Camille si prévu, puis missions. Un titre par accordéon, largeur uniforme, fermeture du précédent à l'ouverture du suivant. Reprise de la dernière mission par copie via M02, sans stockage concurrent. Thèmes clair et sombre, PC, durée cible 2 h. Nombre de missions adapté au scénario ; pour D1, maquette de référence avec trois missions techniques puis Mail à Josh.
 
 ## 6. Composants communs
 Versions exactes, résolution locale, aucun alias latest ni duplication ou modification des composants officiels.
@@ -190,6 +194,9 @@ Parcours : importation, prévisualisation, préparation, création de séance, a
 - [ ] Champs P2 et DOM concordants.
 - [ ] Associations complètes et codes officiels.
 - [ ] Accordéons et reprise conformes.
+- [ ] Image d’accueil alignée sur la largeur des accordéons, proportions conservées.
+- [ ] Numérotation continue des questions sur tout le TP, identifiants P2 inchangés.
+- [ ] Tous les choix du document original conservés, y compris les réponses incorrectes.
 - [ ] Dépendances exactes.
 - [ ] Aucun composant dupliqué.
 - [ ] Thèmes clair et sombre.
@@ -203,4 +210,4 @@ Parcours : importation, prévisualisation, préparation, création de séance, a
 - [ ] Confidentialité : aucun accès élève aux données privées, même par URL directe.
 
 ## 13. Statut et réserves
-Source technique : C2-RC3-Contrat-Atelier-TP(2).md, transmis par Integration-02. Les structures précédemment proposées sont remplacées par celles de ce contrat. Les associations du paquet de référence 2.0.3 restent à valider pédagogiquement. Les contrôles locaux ne valent pas recette NAS. Le texte intégral V1.4 n’a pas été réaudité ; la validation normative finale et l’autorisation de publication appartiennent au superviseur. Aucun dépôt, NAS ou composant modifié, aucun rejeu.
+Source technique : C2-RC3-Contrat-Atelier-TP(2).md, transmis par Integration-02. Les structures précédemment proposées sont remplacées par celles de ce contrat. Les associations du paquet de référence 2.0.3 restent à valider pédagogiquement. Les contrôles locaux ne valent pas recette NAS. Le texte intégral V1.4 n’a pas été réaudité. Le superviseur a validé la V1.0.1 puis les trois évolutions V1.0.2 pour toutes les familles et autorisé leur publication après contrôle documentaire ciblé. Aucune modification du référentiel V1.4 nécessaire. Aucun dépôt, NAS ou composant modifié, aucun rejeu.
