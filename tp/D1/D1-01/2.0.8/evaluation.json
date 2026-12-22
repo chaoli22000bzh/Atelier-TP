@@ -1,0 +1,68 @@
+{
+  "format": "c2-tp-evaluation",
+  "schemaVersion": 1,
+  "tpId": "D1-01",
+  "tpVersion": "2.0.8",
+  "activites": [
+    "D1"
+  ],
+  "competences": [
+    "C01.1",
+    "C03.1",
+    "C03.2",
+    "C04.1",
+    "C04.3"
+  ],
+  "corrige": "obligatoire",
+  "parts": [
+    {
+      "id": "besoins/projet",
+      "subCompetencies": [
+        "C04.1"
+      ]
+    },
+    {
+      "id": "besoins/fonctions",
+      "subCompetencies": [
+        "C04.1"
+      ]
+    },
+    {
+      "id": "besoins/contraintes",
+      "subCompetencies": [
+        "C04.1"
+      ]
+    },
+    {
+      "id": "cahier/ressources",
+      "subCompetencies": [
+        "C04.1",
+        "C04.3"
+      ]
+    },
+    {
+      "id": "cahier/criteres",
+      "subCompetencies": [
+        "C04.1"
+      ]
+    },
+    {
+      "id": "planning/repartition",
+      "subCompetencies": [
+        "C03.1"
+      ]
+    },
+    {
+      "id": "planning/calendrier",
+      "subCompetencies": [
+        "C03.2"
+      ]
+    },
+    {
+      "id": "josh/message",
+      "subCompetencies": [
+        "C01.1"
+      ]
+    }
+  ]
+}

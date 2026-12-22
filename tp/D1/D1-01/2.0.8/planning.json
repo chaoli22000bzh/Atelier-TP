@@ -1,0 +1,164 @@
+{
+  "mode": "tasks",
+  "label": "Juin 2026",
+  "rows": [
+    {
+      "id": "chef",
+      "label": "Chef de projet"
+    },
+    {
+      "id": "technicien",
+      "label": "Technicien"
+    },
+    {
+      "id": "achats",
+      "label": "Service achats"
+    },
+    {
+      "id": "client",
+      "label": "Client"
+    }
+  ],
+  "tasks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8"
+  ],
+  "columns": [
+    {
+      "id": "j01",
+      "label": "L 1"
+    },
+    {
+      "id": "j02",
+      "label": "M 2"
+    },
+    {
+      "id": "j03",
+      "label": "M 3"
+    },
+    {
+      "id": "j04",
+      "label": "J 4"
+    },
+    {
+      "id": "j05",
+      "label": "V 5"
+    },
+    {
+      "id": "j06",
+      "label": "S 6"
+    },
+    {
+      "id": "j07",
+      "label": "D 7"
+    },
+    {
+      "id": "j08",
+      "label": "L 8"
+    },
+    {
+      "id": "j09",
+      "label": "M 9"
+    },
+    {
+      "id": "j10",
+      "label": "M 10"
+    },
+    {
+      "id": "j11",
+      "label": "J 11"
+    },
+    {
+      "id": "j12",
+      "label": "V 12"
+    },
+    {
+      "id": "j13",
+      "label": "S 13"
+    },
+    {
+      "id": "j14",
+      "label": "D 14"
+    },
+    {
+      "id": "j15",
+      "label": "L 15"
+    },
+    {
+      "id": "j16",
+      "label": "M 16"
+    },
+    {
+      "id": "j17",
+      "label": "M 17"
+    },
+    {
+      "id": "j18",
+      "label": "J 18"
+    },
+    {
+      "id": "j19",
+      "label": "V 19"
+    },
+    {
+      "id": "j20",
+      "label": "S 20"
+    },
+    {
+      "id": "j21",
+      "label": "D 21"
+    },
+    {
+      "id": "j22",
+      "label": "L 22"
+    },
+    {
+      "id": "j23",
+      "label": "M 23"
+    },
+    {
+      "id": "j24",
+      "label": "M 24"
+    },
+    {
+      "id": "j25",
+      "label": "J 25"
+    },
+    {
+      "id": "j26",
+      "label": "V 26"
+    },
+    {
+      "id": "j27",
+      "label": "S 27"
+    },
+    {
+      "id": "j28",
+      "label": "D 28"
+    },
+    {
+      "id": "j29",
+      "label": "L 29"
+    },
+    {
+      "id": "j30",
+      "label": "M 30"
+    }
+  ],
+  "lockedColumns": [
+    "j06",
+    "j07",
+    "j13",
+    "j14",
+    "j20",
+    "j21",
+    "j27",
+    "j28"
+  ]
+}

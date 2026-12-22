@@ -1,0 +1,1094 @@
+{
+  "format": "c2-tp",
+  "schemaVersion": 1,
+  "id": "D1-01",
+  "version": "2.0.8",
+  "title": "Station de travail pour un nouvel architecte",
+  "family": "D1",
+  "entry": "index.html",
+  "missions": [
+    {
+      "id": "besoins",
+      "title": "Analyser les besoins de Théo Marchand",
+      "activities": [
+        {
+          "id": "projet",
+          "title": "Présentation du projet",
+          "fields": [
+            {
+              "id": "nom",
+              "label": "Donne un titre clair et précis. Respecte l’ordre Quoi ? Qui ? Quand ?",
+              "type": "text"
+            },
+            {
+              "id": "contexte",
+              "label": "Décris en deux ou trois lignes la situation du cabinet Archi3D AVANT l’intervention. Ne propose pas de solution.",
+              "type": "textarea"
+            },
+            {
+              "id": "objectif",
+              "label": "De quoi Théo a-t-il besoin pour travailler dès son arrivée ?",
+              "type": "textarea"
+            }
+          ],
+          "resourceIds": [
+            "fiche"
+          ]
+        },
+        {
+          "id": "fonctions",
+          "title": "Besoins fonctionnels",
+          "fields": [
+            {
+              "id": "activites",
+              "label": "Que doit pouvoir faire Théo avec son ordinateur ?",
+              "type": "textarea"
+            },
+            {
+              "id": "logiciels",
+              "label": "Quels logiciels Théo doit-il pouvoir utiliser ?",
+              "type": "textarea"
+            },
+            {
+              "id": "peripheriques",
+              "label": "Quels périphériques faut-il brancher directement sur son ordinateur ?",
+              "type": "textarea"
+            },
+            {
+              "id": "reseau",
+              "label": "À quelles ressources Théo doit-il pouvoir accéder par le réseau ?",
+              "type": "textarea"
+            }
+          ],
+          "resourceIds": [
+            "fiche"
+          ]
+        },
+        {
+          "id": "contraintes",
+          "title": "Contraintes techniques",
+          "fields": [
+            {
+              "id": "logiciel",
+              "label": "Quel est le logiciel principal de Théo ?",
+              "type": "textarea"
+            },
+            {
+              "id": "puissance",
+              "label": "Pourquoi ce logiciel nécessite-t-il un ordinateur puissant ?",
+              "type": "textarea"
+            },
+            {
+              "id": "fichiers",
+              "label": "Quels types de fichiers Théo va-t-il manipuler ?",
+              "type": "textarea"
+            },
+            {
+              "id": "bureau",
+              "label": "Dans quel type de bureau Théo va-t-il travailler ?",
+              "type": "textarea"
+            },
+            {
+              "id": "environnement",
+              "label": "Quelles contraintes faut-il respecter concernant le bruit et la chaleur ?",
+              "type": "textarea"
+            },
+            {
+              "id": "echeance",
+              "label": "Quand l’ordinateur doit-il être prêt ?",
+              "type": "textarea"
+            }
+          ],
+          "resourceIds": [
+            "fiche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cahier",
+      "title": "Compléter le cahier des charges",
+      "activities": [
+        {
+          "id": "ressources",
+          "title": "Ressources nécessaires",
+          "fields": [
+            {
+              "id": "graphique",
+              "label": "Choisis une carte graphique parmi les deux modèles de la fiche de Théo. Indique son modèle et sa mémoire en Go à l’aide du tableau NVIDIA.",
+              "type": "textarea"
+            },
+            {
+              "id": "stockage",
+              "label": "Quel stockage faut-il prévoir pour les fichiers de Théo ?",
+              "type": "textarea"
+            },
+            {
+              "id": "locaux",
+              "label": "Quels périphériques faut-il fournir à Théo ?",
+              "type": "textarea"
+            },
+            {
+              "id": "licence",
+              "label": "Comment le cabinet Archi3D finance-t-il la licence de Revit ?",
+              "type": "textarea"
+            },
+            {
+              "id": "installation",
+              "label": "Qui doit préparer et installer l’ordinateur de Théo ?",
+              "type": "textarea"
+            }
+          ],
+          "resourceIds": [
+            "fiche"
+          ]
+        },
+        {
+          "id": "criteres",
+          "title": "Critères de réussite",
+          "fields": [
+            {
+              "id": "resultat-logiciels",
+              "label": "Logiciels · Résultat attendu",
+              "type": "textarea"
+            },
+            {
+              "id": "resultat-bruit",
+              "label": "Bruit et chaleur · Résultat attendu",
+              "type": "textarea"
+            },
+            {
+              "id": "test-performance",
+              "label": "Performances 3D · Test",
+              "type": "textarea"
+            },
+            {
+              "id": "resultat-performance",
+              "label": "Performances 3D · Résultat attendu",
+              "type": "textarea"
+            },
+            {
+              "id": "test-reseau",
+              "label": "Ressources réseau · Test",
+              "type": "textarea"
+            },
+            {
+              "id": "resultat-reseau",
+              "label": "Ressources réseau · Résultat attendu",
+              "type": "textarea"
+            },
+            {
+              "id": "test-delai",
+              "label": "Délai de livraison · Test",
+              "type": "textarea"
+            },
+            {
+              "id": "resultat-delai",
+              "label": "Délai de livraison · Résultat attendu",
+              "type": "textarea"
+            }
+          ],
+          "resourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "Préparer le planning prévisionnel",
+      "activities": [
+        {
+          "id": "repartition",
+          "title": "Répartir les tâches",
+          "fields": [
+            {
+              "id": "t1-chef",
+              "label": "T1 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t1-technicien",
+              "label": "T1 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t1-achats",
+              "label": "T1 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t1-client",
+              "label": "T1 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t1-duree",
+              "label": "T1 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "2",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                }
+              ]
+            },
+            {
+              "id": "t2-chef",
+              "label": "T2 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t2-technicien",
+              "label": "T2 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t2-achats",
+              "label": "T2 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t2-client",
+              "label": "T2 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t2-duree",
+              "label": "T2 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "2",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                }
+              ]
+            },
+            {
+              "id": "t3-chef",
+              "label": "T3 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t3-technicien",
+              "label": "T3 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t3-achats",
+              "label": "T3 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t3-client",
+              "label": "T3 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t3-duree",
+              "label": "T3 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                },
+                {
+                  "value": "7",
+                  "label": "7 jours"
+                },
+                {
+                  "value": "14",
+                  "label": "14 jours"
+                }
+              ]
+            },
+            {
+              "id": "t4-chef",
+              "label": "T4 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t4-technicien",
+              "label": "T4 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t4-achats",
+              "label": "T4 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t4-client",
+              "label": "T4 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t4-duree",
+              "label": "T4 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "2",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                }
+              ]
+            },
+            {
+              "id": "t5-chef",
+              "label": "T5 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t5-technicien",
+              "label": "T5 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t5-achats",
+              "label": "T5 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t5-client",
+              "label": "T5 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t5-duree",
+              "label": "T5 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "2",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                }
+              ]
+            },
+            {
+              "id": "t6-chef",
+              "label": "T6 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t6-technicien",
+              "label": "T6 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t6-achats",
+              "label": "T6 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t6-client",
+              "label": "T6 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t6-duree",
+              "label": "T6 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "2",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                }
+              ]
+            },
+            {
+              "id": "t7-chef",
+              "label": "T7 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t7-technicien",
+              "label": "T7 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t7-achats",
+              "label": "T7 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t7-client",
+              "label": "T7 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t7-duree",
+              "label": "T7 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "2",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                }
+              ]
+            },
+            {
+              "id": "t8-chef",
+              "label": "T8 · Chef de projet",
+              "type": "boolean"
+            },
+            {
+              "id": "t8-technicien",
+              "label": "T8 · Technicien",
+              "type": "boolean"
+            },
+            {
+              "id": "t8-achats",
+              "label": "T8 · Service achats",
+              "type": "boolean"
+            },
+            {
+              "id": "t8-client",
+              "label": "T8 · Client",
+              "type": "boolean"
+            },
+            {
+              "id": "t8-duree",
+              "label": "T8 · Durée",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 jour"
+                },
+                {
+                  "value": "2",
+                  "label": "2 jours"
+                },
+                {
+                  "value": "3",
+                  "label": "3 jours"
+                }
+              ]
+            }
+          ],
+          "resourceIds": [
+            "fiche"
+          ]
+        },
+        {
+          "id": "calendrier",
+          "title": "Diagramme de Gantt",
+          "fields": [
+            {
+              "id": "planning",
+              "label": "Planning des interventions",
+              "type": "text"
+            }
+          ],
+          "resourceIds": [
+            "calendrier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "josh",
+      "title": "Mail à Josh",
+      "activities": [
+        {
+          "id": "message",
+          "title": "Courriel en anglais",
+          "fields": [
+            {
+              "id": "phrase-1",
+              "label": "Mail à Josh · Phrase 1",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-2",
+              "label": "Mail à Josh · Phrase 2",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-3",
+              "label": "Mail à Josh · Phrase 3",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-4",
+              "label": "Mail à Josh · Phrase 4",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-5",
+              "label": "Mail à Josh · Phrase 5",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-6",
+              "label": "Mail à Josh · Phrase 6",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-7",
+              "label": "Mail à Josh · Phrase 7",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-8",
+              "label": "Mail à Josh · Phrase 8",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            },
+            {
+              "id": "phrase-9",
+              "label": "Mail à Josh · Phrase 9",
+              "type": "singleChoice",
+              "options": [
+                {
+                  "value": "cloud-storage",
+                  "label": "cloud storage"
+                },
+                {
+                  "value": "dual-monitor",
+                  "label": "dual-monitor"
+                },
+                {
+                  "value": "gpu",
+                  "label": "GPU"
+                },
+                {
+                  "value": "hardware-specification",
+                  "label": "hardware specification"
+                },
+                {
+                  "value": "lan-access",
+                  "label": "LAN access"
+                },
+                {
+                  "value": "nvme",
+                  "label": "NVMe"
+                },
+                {
+                  "value": "precision-mouse",
+                  "label": "precision mouse"
+                },
+                {
+                  "value": "render-performance",
+                  "label": "render performance"
+                },
+                {
+                  "value": "revit",
+                  "label": "Revit"
+                },
+                {
+                  "value": "software-license",
+                  "label": "software license"
+                },
+                {
+                  "value": "thermal-management",
+                  "label": "thermal management"
+                },
+                {
+                  "value": "workstation",
+                  "label": "workstation"
+                }
+              ]
+            }
+          ],
+          "resourceIds": []
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "accueil",
+      "path": "images/accueil.webp"
+    },
+    {
+      "id": "fiche",
+      "path": "images/theo.webp"
+    },
+    {
+      "id": "style",
+      "path": "css/tp.css"
+    },
+    {
+      "id": "interactions",
+      "path": "js/tp.js"
+    },
+    {
+      "id": "calendrier",
+      "path": "planning.json"
+    }
+  ],
+  "modules": [],
+  "host": {
+    "apiVersion": "1",
+    "requiredCapabilities": [
+      "getContext",
+      "loadWork",
+      "saveAnswer",
+      "submitWork"
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "gantt",
+      "type": "component",
+      "version": "1.1.0"
+    },
+    {
+      "id": "document-viewer",
+      "type": "component",
+      "version": "1.0.0"
+    },
+    {
+      "type": "component",
+      "id": "outlook-r2d3",
+      "version": "30.1.3"
+    }
+  ]
+}
