@@ -1,6 +1,6 @@
 # Guide unique de fabrication des TP C²
 
-Version 1.0.2 — évolution documentaire validée par Charles et C2 normalisation TP (A02, A04, A05). Complète le référentiel C² V1.4 sans le remplacer.
+Version 1.0.3 — actualisation de la dépendance Outlook R2D3 à 30.1.3, validée techniquement et sur le NAS C² de développement dans RC4. Les règles A02, A04 et A05 validées en V1.0.2 sont conservées. Complète le référentiel C² V1.4 sans le remplacer.
 
 ## 1. Responsabilités
 Atelier-TP produit le scénario, les champs P2, les associations pédagogiques, les dépendances et le corrigé. Integration-02 assure l'importation générique, la résolution locale, la préparation professeur, la persistance, la notation et les historiques. Aucun traitement spécifique à D1-01.
@@ -76,7 +76,7 @@ Versions exactes, résolution locale, aucun alias latest ni duplication ou modif
 ```json
 [
   {"id":"gantt","type":"component","version":"1.1.0"},
-  {"id":"outlook-r2d3","type":"component","version":"30.1.0"},
+  {"id":"outlook-r2d3","type":"component","version":"30.1.3"},
   {"id":"document-viewer","type":"component","version":"1.0.0"}
 ]
 ```
@@ -84,7 +84,9 @@ Versions exactes, résolution locale, aucun alias latest ni duplication ou modif
 Déclarer uniquement les dépendances utilisées. Les modules non vides suivent la structure `{ "id": "identifiant", "type": "type-enregistre", "version": "1.0.0" }`. Chaque triplet doit correspondre au catalogue local composants.json. Identifiants de modules uniques. Éviter tout doublon type/id entre modules et dépendances. Aucun module technique futur n'est déclaré validé par cette vérification statique.
 
 ### Outlook R2D3
-Mail à Josh utilise exclusivement Outlook R2D3 30.1.0 et son contrat officiel. Anglais B1 : 8 à 10 phrases, une par ligne, un mot attendu par phrase, boîte de 8 à 13 mots non ordonnés, vocabulaire technique du TP, intrus possibles. Aucune messagerie spécifique. Outlook lit l’adresse dans `data-mail-from` sur le conteneur `.c2-outlook-exercise`. Les champs restent P2. Envoyer simule le courriel ; seul Remettre mon travail termine la copie.
+Pour tout nouveau TP comportant Mail à Josh, utiliser exclusivement Outlook R2D3 30.1.3 et son contrat officiel. Anglais B1 : 8 à 10 phrases, une par ligne, un mot attendu par phrase, boîte de 8 à 13 mots non ordonnés, vocabulaire technique du TP, intrus possibles. Aucune messagerie spécifique. Outlook lit l’adresse dans `data-mail-from` sur le conteneur `.c2-outlook-exercise`. Les champs restent P2. Envoyer simule le courriel ; seul Remettre mon travail termine la copie.
+
+La dépendance exacte `outlook-r2d3` 30.1.3 est résolue localement par C² RC4 ; ne pas embarquer de copie du composant dans le ZIP pédagogique. Son adaptateur mutualisé `outlook-p2.mjs` et ses ressources sont servis par le portail C² sous `/r2d3/30.1.3/`. Les versions 30.1.0, 30.1.1 et 30.1.2 restent disponibles pour les TP historiques : aucune substitution ni modification rétroactive des paquets validés. Voir le [catalogue C² RC4](https://github.com/chaoli22000bzh/C2/blob/9f0029434bb339c02fbf94c2eedcc9fc0e4a7519/composants.json) et la [notice d'importation RC4](https://github.com/chaoli22000bzh/C2/blob/9f0029434bb339c02fbf94c2eedcc9fc0e4a7519/docs/IMPORTATEUR_C2_RC4.md).
 ### Gantt
 V1.1.0, champ P2 text portant une chaîne JSON canonique. Mode coches V1, mode tâches V2 (ligne, colonne, tâche). Exemple de porteur DOM (déclarer la mission et l'activité correspondantes dans le manifeste) :
 ```html
@@ -210,4 +212,4 @@ Parcours : importation, prévisualisation, préparation, création de séance, a
 - [ ] Confidentialité : aucun accès élève aux données privées, même par URL directe.
 
 ## 13. Statut et réserves
-Source technique : C2-RC3-Contrat-Atelier-TP(2).md, transmis par Integration-02. Les structures précédemment proposées sont remplacées par celles de ce contrat. Les associations du paquet de référence 2.0.3 restent à valider pédagogiquement. Les contrôles locaux ne valent pas recette NAS. Le texte intégral V1.4 n’a pas été réaudité. Le superviseur a validé la V1.0.1 puis les trois évolutions V1.0.2 pour toutes les familles et autorisé leur publication après contrôle documentaire ciblé. Aucune modification du référentiel V1.4 nécessaire. Aucun dépôt, NAS ou composant modifié, aucun rejeu.
+Source technique : C2-RC3-Contrat-Atelier-TP(2).md, transmis par Integration-02. Les structures précédemment proposées sont remplacées par celles de ce contrat. Les associations du paquet de référence 2.0.3 restent à valider pédagogiquement. Les contrôles locaux ne valent pas recette NAS. Le texte intégral V1.4 n’a pas été réaudité. Le superviseur a validé la V1.0.1 puis les trois évolutions V1.0.2 pour toutes les familles et autorisé leur publication après contrôle documentaire ciblé. Aucune modification du référentiel V1.4 nécessaire. La V1.0.3 actualise uniquement les références documentaires à Outlook 30.1.3. Aucun changement NAS, composant ou contrat P2/H1 ; aucun rejeu.
