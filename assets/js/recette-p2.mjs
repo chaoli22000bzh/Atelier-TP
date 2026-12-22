@@ -34,6 +34,11 @@ async function mount(manifest, base, components) {
     node.setAttribute(attr,url);
     files.add(url);
   }
+  if (manifest.id === "D1-01" && manifest.version === "2.0.8") {
+    const baseTag = doc.createElement("base");
+    baseTag.href = new URL("./",base).href;
+    doc.head.prepend(baseTag);
+  }
   const imports = {};
   for (const {id,version,urls} of components) {
     urls.forEach(url=>files.add(url));
@@ -56,7 +61,7 @@ async function mount(manifest, base, components) {
   return frame.contentDocument;
 }
 
-function connect(doc, manifest, host, work) {
+async function connect(doc, manifest, host, work, components) {
   let revision=work.revision, done=!!work.data.submission, blocked=false, sending=false;
   const pending=new Map();
   let timer, running;
@@ -68,7 +73,14 @@ function connect(doc, manifest, host, work) {
     clearTimeout(timer);
     timer=setTimeout(flush,250);
   }});
+  let mail;
+  let planning;
   function lock(value) {
+    if (value) mail?.lock();
+    if (value && planning) {
+      const root = doc.getElementById("gantt");
+      if (root) root.inert = true;
+    }
     binding.disable(value);
     submit.disabled=value;
   }
@@ -122,6 +134,35 @@ function connect(doc, manifest, host, work) {
   lock(true);
   binding.restore(work.data.answers);
   lock(done);
+  if (manifest.id === "D1-01" && manifest.version === "2.0.8") {
+    const win = doc.defaultView;
+    const load = win.Function("url", "return import(url)");
+    for (const component of components) {
+      if (!["gantt", "outlook-r2d3"].includes(component.id)) continue;
+      for (const url of component.urls.filter(u => u.endsWith(".css"))) {
+        await new Promise((resolve,reject) => {
+          const link = doc.createElement("link");
+          link.rel = "stylesheet"; link.href = url;
+          link.onload = resolve; link.onerror = reject;
+          doc.head.append(link);
+        });
+      }
+      if (component.id === "gantt") {
+        planning = await win.initPlanning(await load(component.urls[0]));
+        if (done) doc.getElementById("gantt").inert = true;
+      } else {
+        const adapter = await load(component.urls[0]);
+        const outlook = await load(component.urls.find(u => u.endsWith("/outlook.js")));
+        mail = adapter.mountMailExercise(doc.querySelector(".c2-outlook-exercise"), {
+          writable: !done && !blocked,
+          flush: async () => {
+            while (running || pending.size) { if (blocked) throw Error("Sauvegarde bloquee"); await flush(); }
+            if (blocked) throw Error("Sauvegarde bloquee");
+          }
+        }, outlook.mountOutlook);
+      }
+    }
+  }
   frame.inert=false;
   report();
 }
@@ -147,6 +188,6 @@ async function start() {
   if (!work.ok) throw Error(work.message);
   document.title=manifest.id+" · "+manifest.title;
   document.querySelector("#copy").textContent=manifest.id+" · Essai "+generation;
-  connect(doc,manifest,host,work);
+  await connect(doc,manifest,host,work,components);
 }
 start().catch(e=>status("Ouverture impossible. "+e.message));

@@ -1,24 +1,24 @@
 {
-  "schemaVersion": 1,
-  "paquets": [
-    {
-      "manifest": "tp/R1/R1-TEMOIN/1.0.0/tp.json",
-      "description": "Témoin de navigation et de saisie P2. Pas de sauvegarde intégrée."
-    },
-    {
-      "manifest": "tp/R2/R2-TEMOIN/1.0.0/tp.json",
-      "description": "Recette native R2D3 N1, remise locale fictive.",
-      "launch": "at05"
-    },
-    {
-      "manifest": "tp/D3/D3-TEMOIN/1.0.0/tp.json",
-      "description": "Recette native R2D3 N2, ticket escaladé, remise locale fictive.",
-      "launch": "at05"
-    },
-    {
-      "manifest": "tp/D1/D1-01/1.0.0/tp.json",
-      "description": "Recette locale avec planning interactif et remise fictive.",
-      "launch": "p2"
-    }
-  ]
+    "schemaVersion":  1,
+    "paquets":  [
+                    {
+                        "manifest":  "tp/R1/R1-TEMOIN/1.0.0/tp.json",
+                        "description":  "Témoin de navigation et de saisie P2. Pas de sauvegarde intégrée."
+                    },
+                    {
+                        "manifest":  "tp/R2/R2-TEMOIN/1.0.0/tp.json",
+                        "description":  "Recette native R2D3 N1, remise locale fictive.",
+                        "launch":  "at05"
+                    },
+                    {
+                        "manifest":  "tp/D3/D3-TEMOIN/1.0.0/tp.json",
+                        "description":  "Recette native R2D3 N2, ticket escaladé, remise locale fictive.",
+                        "launch":  "at05"
+                    },
+                    {
+                        "manifest":  "tp/D1/D1-01/2.0.8/tp.json",
+                        "description":  "Recette locale D1-01 V2.0.8",
+                        "launch":  "p2"
+                    }
+                ]
 }

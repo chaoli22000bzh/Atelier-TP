@@ -3,6 +3,8 @@ import {TP_HOST_API_VERSION} from "../../commun/hote/ctp-host-h1.mjs";
 // Seules les versions enregistrées peuvent fournir du code à un paquet.
 const registry = new Map([
   ["gantt@1.0.0", ["gantt.mjs", "codec.mjs", "gantt.css"]],
+  ["gantt@1.1.0", ["gantt.mjs", "codec.mjs", "gantt.css"]],
+  ["outlook-r2d3@30.1.3", ["outlook-p2.mjs", "src/outlook.js", "src/outlook.css", "src/c2-modal-v1.js", "src/c2-modal-v1.css", "src/assets/pepette.webp"]],
   ["document-viewer@1.0.0", ["viewer.mjs", "viewer.css"]]
 ]);
 
