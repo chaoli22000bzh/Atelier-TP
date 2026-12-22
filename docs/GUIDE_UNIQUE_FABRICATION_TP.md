@@ -1,6 +1,6 @@
 # Guide unique de fabrication des TP C²
 
-Version 1.0.4 — clarification obligatoire de l'approbation des ZIP après l'importation réussie de D1-02 V1.0.0. Outlook R2D3 30.1.3 (V1.0.3) reste la version de référence validée sur NAS. Les règles A02, A04 et A05 validées en V1.0.2 sont conservées. Complète le référentiel C² V1.4 sans le remplacer.
+Version 1.0.5 — intégration de la règle A06 du référentiel C² V1.5 (§3.3 et §8). V1.0.4 : clarification obligatoire de l'approbation des ZIP après l'importation réussie de D1-02 V1.0.0. Outlook R2D3 30.1.3 (V1.0.3) reste la version de référence validée sur NAS. Les règles A02, A04 et A05 validées en V1.0.2 sont conservées. Complète le référentiel C² V1.5 sans le remplacer.
 
 ## 1. Responsabilités
 Atelier-TP produit le scénario, les champs P2, les associations pédagogiques, les dépendances et le corrigé. Integration-02 assure la vérification du ZIP livré, son approbation préalable dans C², l'importation générique, la résolution locale, la préparation professeur, la persistance, la notation et les historiques. Aucun traitement spécifique à D1-01.
@@ -70,6 +70,8 @@ Conserver intégralement les possibilités de réponse du document pédagogique 
 
 ## 5. Présentation
 Bandeau et image WebP locale. La largeur de l’image d’accueil est alignée sur celle des accordéons, sans déformation et avec conservation des proportions originales. Contexte ouvert au premier accès (contexte commun puis spécifique). Message de Camille si prévu, puis missions. Un titre par accordéon, largeur uniforme, fermeture du précédent à l'ouverture du suivant. Reprise de la dernière mission par copie via M02, sans stockage concurrent. Thèmes clair et sombre, PC, durée cible 2 h. Nombre de missions adapté au scénario ; pour D1, maquette de référence avec trois missions techniques puis Mail à Josh.
+
+**A06 — Repositionnement des accordéons.** À chaque changement de mission ou de section, par clic direct ou bouton de progression, repositionner automatiquement la page en haut de l’accordéon nouvellement ouvert. Cette règle concerne toutes les familles, dans l’atelier et dans C², en thèmes clair et sombre. Préserver les réponses enregistrées et la reprise de navigation par copie. Ce comportement relève de la navigation commune, sans modification de P2/H1.
 
 ## 6. Composants communs
 Versions exactes, résolution locale, aucun alias latest ni duplication ou modification des composants officiels.
@@ -204,6 +206,7 @@ Parcours : importation, prévisualisation, préparation, création de séance, a
 - [ ] Champs P2 et DOM concordants.
 - [ ] Associations complètes et codes officiels.
 - [ ] Accordéons et reprise conformes.
+- [ ] A06 : repositionnement en haut de l’accordéon nouvellement ouvert, par clic direct et bouton de progression, en clair et sombre ; conservation des réponses et de la reprise par copie. Contrôles ciblés dans l’atelier et C², selon le périmètre livré.
 - [ ] Image d’accueil alignée sur la largeur des accordéons, proportions conservées.
 - [ ] Numérotation continue des questions sur tout le TP, identifiants P2 inchangés.
 - [ ] Tous les choix du document original conservés, y compris les réponses incorrectes.
@@ -221,3 +224,5 @@ Parcours : importation, prévisualisation, préparation, création de séance, a
 
 ## 13. Statut et réserves
 Source technique : C2-RC3-Contrat-Atelier-TP(2).md, transmis par Integration-02. Les structures précédemment proposées sont remplacées par celles de ce contrat. Les associations du paquet de référence 2.0.3 restent à valider pédagogiquement. Les contrôles locaux ne valent pas recette NAS. Le texte intégral V1.4 n’a pas été réaudité. Le superviseur a validé la V1.0.1 puis les trois évolutions V1.0.2 pour toutes les familles et autorisé leur publication après contrôle documentaire ciblé. Aucune modification du référentiel V1.4 nécessaire. La V1.0.3 actualise les références à Outlook 30.1.3. La V1.0.4 explicite la procédure d'approbation existante, sans évolution de l'importateur, des composants ou des contrats P2/H1 ; aucun rejeu.
+
+La V1.0.5 intègre exclusivement A06 du [référentiel C² V1.5, §3.3 et §8](https://github.com/chaoli22000bzh/C2/blob/main/docs/REFERENTIEL_UNIQUE_TP_C2.md). Évolution documentaire uniquement : aucun développement, aucune modification P2/H1, aucun rejeu de recette. La conformité opérationnelle A06 reste à démontrer lors d’une recette ciblée ultérieure ; conserver les preuves acquises.
