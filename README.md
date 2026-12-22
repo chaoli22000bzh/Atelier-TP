@@ -4,6 +4,8 @@ Atelier de conception et de recette des TP C². Version 1.0.1, socle AT01-AT03.
 
 - [Accueil GitHub Pages](https://chaoli22000bzh.github.io/Atelier-TP/)
 - [Guide des nouveaux chats](GUIDE_NOUVEAUX_CHATS.md)
+- [Guide officiel de fabrication V1.0.4](docs/GUIDE_UNIQUE_FABRICATION_TP.md) : ZIP final + fichier `.zip.sha256` obligatoire ; approbation de l'empreinte par Integration-02 sur le NAS C² avant importation.
+- [Procédure d'importation et d'approbation C² RC4](https://github.com/chaoli22000bzh/C2/blob/main/docs/IMPORTATEUR_C2_RC4.md)
 - [Proposition d'architecture validée](PROPOSITION_ARCHITECTURE_ATELIER_TP_V1.md)
 - [Référentiel unique](https://github.com/chaoli22000bzh/C2/blob/main/docs/REFERENTIEL_UNIQUE_TP_C2.md)
 

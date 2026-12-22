@@ -1,6 +1,6 @@
 # Guide opérationnel des nouveaux chats Atelier-TP
 
-**Référence unique :** [REFERENTIEL_UNIQUE_TP_C2.md](https://github.com/chaoli22000bzh/C2/blob/main/docs/REFERENTIEL_UNIQUE_TP_C2.md). Lire intégralement sa version courante au début de la mission et citer sa version ou son commit. Ce guide n'est pas une nouvelle norme.
+**Référence unique :** [REFERENTIEL_UNIQUE_TP_C2.md](https://github.com/chaoli22000bzh/C2/blob/main/docs/REFERENTIEL_UNIQUE_TP_C2.md). Lire intégralement sa version courante au début de la mission et citer sa version ou son commit. Ce guide n'est pas une nouvelle norme. Pour fabriquer et livrer un TP, appliquer le [guide officiel de fabrication V1.0.4](docs/GUIDE_UNIQUE_FABRICATION_TP.md), notamment la section 8 (approbation avant importation).
 
 ## 1. Mission
 
@@ -32,7 +32,7 @@ L'auteur transmet au responsable le chemin relatif du manifeste et une courte de
 
 Vérifier JSON, identifiants, champs, références, chemins, fichiers, interactions et annexes ; tester sans dépendance externe obligatoire, PC et smartphone, thèmes clair et sombre. Le contrôle structurel P2 disponible dans assets/js/p2.js ne prouve pas la conformité complète : les contrôles de compatibilité, de DOM exhaustifs, les requêtes externes et la revue humaine des contenus restent nécessaires. Exécuter npm test (Node 20+ sans installation de dépendances) pour les tests du socle lorsque disponible. Les auteurs techniques réalisent les contrôles, Charles ne teste que via URL Pages.
 
-Remettre au responsable : code, version, chemin, branche, SHA, URL, tests effectués, résultats, réserves. Après validation pédagogique, transférer le dossier versionné sans réécriture. La préparation professeur et la recette de production se font dans C². Tant que l'hôte de production ou le module requis manque, marquer le paquet comme non recetté sur ce périmètre. AT04 utilise IndexedDB par navigateur, TP/version/copie/génération fictive ; aucune synchronisation entre appareils. Les brouillons techniques V1 restent hors catalogue ; seuls les paquets natifs V2 générés et prévalidés par le script AT05 pourront être publiés.
+Remettre au responsable : code, version, chemin, branche, SHA Git, URL, tests effectués, résultats, réserves. Pour chaque livraison C², figer le ZIP final et fournir séparément `<nom-du-zip>.sha256` (SHA-256 du ZIP exact en minuscules, deux espaces, nom du ZIP), et le corrigé privé hors GitHub si requis. Le SHA Git ne remplace pas le SHA-256 du ZIP. Après validation pédagogique et technique, transmettre les fichiers à Integration-02, qui vérifie l'empreinte et enregistre l'approbation dans `approbations.json` du NAS de développement avant toute tentative d'importation. Attendre sa confirmation ; ne jamais intervenir sur le registre depuis le chat auteur ni contourner le contrôle. Transférer le paquet sans réécriture. La préparation professeur et la recette de production se font dans C². Tant que l'hôte de production ou le module requis manque, marquer le paquet comme non recetté sur ce périmètre. AT04 utilise IndexedDB par navigateur, TP/version/copie/génération fictive ; aucune synchronisation entre appareils. Les brouillons techniques V1 restent hors catalogue ; seuls les paquets natifs V2 générés et prévalidés par le script AT05 pourront être publiés.
 
 ## 8. Interdictions
 
