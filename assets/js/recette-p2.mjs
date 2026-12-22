@@ -164,6 +164,16 @@ async function connect(doc, manifest, host, work, components) {
       }
     }
   }
+  const steps=[...doc.querySelectorAll('main > details.step')];
+  // Navigation native de recette, indépendante des écritures H1.
+  doc.addEventListener('click',event=>{
+    const next=event.target.closest('[data-next]');
+    const summary=event.target.closest('summary');
+    const target=next?steps.find(step=>step.id===next.dataset.next):steps.find(step=>step===summary?.parentElement);
+    if(!target||event.defaultPrevented)return;
+    event.preventDefault();
+    steps.forEach(step=>{step.open=step===target;});
+  });
   mountAccordionPosition(doc);
   frame.inert=false;
   report();
