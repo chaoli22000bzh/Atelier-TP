@@ -1,3 +1,4 @@
+import {mountAccordionPosition} from "./accordion-position.mjs";
 import {catalogueEntries,validateManifest,checkLocation,safePath,resourcePaths} from "./p2.js";
 import {resolveComponents,mountHostComponents} from "./composants-p2.mjs";
 import {createRecipeTransport} from "../../commun/hote/transport-recette.mjs";
@@ -163,6 +164,7 @@ async function connect(doc, manifest, host, work, components) {
       }
     }
   }
+  mountAccordionPosition(doc);
   frame.inert=false;
   report();
 }
