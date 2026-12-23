@@ -1,9 +1,9 @@
 # Guide unique de fabrication des TP C²
 
-Version 1.0.5 — intégration de la règle A06 du référentiel C² V1.5 (§3.3 et §8). V1.0.4 : clarification obligatoire de l'approbation des ZIP après l'importation réussie de D1-02 V1.0.0. Outlook R2D3 30.1.3 (V1.0.3) reste la version de référence validée sur NAS. Les règles A02, A04 et A05 validées en V1.0.2 sont conservées. Complète le référentiel C² V1.5 sans le remplacer.
+Version 1.0.6 — responsabilité de l’approbation confiée au chat fabricant. V1.0.5 : intégration de la règle A06 du référentiel C² V1.5 (§3.3 et §8). V1.0.4 : clarification obligatoire de l'approbation des ZIP après l'importation réussie de D1-02 V1.0.0. Outlook R2D3 30.1.3 (V1.0.3) reste la version de référence validée sur NAS. Les règles A02, A04 et A05 validées en V1.0.2 sont conservées. Complète le référentiel C² V1.5 sans le remplacer.
 
 ## 1. Responsabilités
-Atelier-TP produit le scénario, les champs P2, les associations pédagogiques, les dépendances et le corrigé. Integration-02 assure la vérification du ZIP livré, son approbation préalable dans C², l'importation générique, la résolution locale, la préparation professeur, la persistance, la notation et les historiques. Aucun traitement spécifique à D1-01.
+Atelier-TP produit le scénario, les champs P2, les associations pédagogiques, les dépendances et le corrigé. Le chat fabricant assure également la vérification finale du ZIP et prépare son approbation dans C² conformément au §8. Integration-02 assure l'importation générique, la résolution locale, la préparation professeur, la persistance, la notation et les historiques. Aucun traitement spécifique à D1-01.
 
 ## 2. Livrables
 ```text
@@ -17,6 +17,7 @@ D1-02-1.0.0.zip
     ├── images/accueil.webp
     └── annexes/
 D1-02-1.0.0.zip.sha256 (séparé, obligatoire)
+D1-02-1.0.0-approbation.ps1 (séparé, obligatoire)
 D1-02-1.0.0-corrige.md (séparé, privé professeur)
 ```
 Obligatoires : tp.json, evaluation.json, index.html et image d'accueil. CSS, JS et annexes selon besoin. Un seul dossier racine portant le code du TP. Aucun PHP, corrigé ou composant mutualisé dupliqué dans le ZIP élève. Toutes les ressources locales sont déclarées selon P2. Toute modification d'un paquet publié impose une nouvelle version ; ne jamais écraser une ancienne version.
@@ -122,11 +123,11 @@ Les deux identités doivent correspondre exactement. Le mode de corrigé vaut `o
 **Étape obligatoire avant toute tentative d'importation, pour tous les TP et toutes les versions.**
 
 1. Le chat auteur fige le ZIP final après les contrôles acquis, calcule son SHA-256 en minuscules et livre le ZIP et le fichier `<nom-du-zip>.sha256` (une ligne : empreinte, deux espaces, nom exact du ZIP). Le corrigé éventuel est livré séparément et en privé. Ne jamais recompresser le ZIP après calcul.
-2. Après validation pédagogique et technique, transmettre le code, la version, les deux fichiers et les résultats des contrôles à C2-R2D3-Integration-02. Le chat auteur ne modifie pas le NAS ni le registre d'approbation.
-3. Integration-02 recalcule l'empreinte du ZIP à importer, la compare à celle livrée et, après validation, fait enregistrer uniquement l'entrée exacte manquante dans le registre du NAS de développement C² (`\\srvweb\web\C2\approbations.json`). Sauvegarder le registre avant écriture ; préserver les approbations existantes. L'intégrateur confirme l'approbation avant que Charles utilise TP → Importer.
+2. Après validation pédagogique et technique, le chat fabricant fournit lui-même un script PowerShell d'approbation prêt à exécuter par Charles, adapté au nom exact du ZIP et à son SHA-256 attendu. Le script recalcule le SHA-256 du ZIP téléchargé, refuse toute divergence, vérifie le registre existant du NAS de développement C² (`\\srvweb\web\C2\approbations.json`), sauvegarde ce registre avant toute écriture, ajoute uniquement l'entrée exacte manquante avec `{"approved":true}`, préserve toutes les entrées existantes et relit le registre pour confirmer l'approbation. En cas d'entrée incompatible ou d'erreur, arrêter sans écraser les approbations existantes. Aucune modification du ZIP, de la base SQL ou du NAS de production.
+3. Le chat fabricant accompagne Charles jusqu'à la confirmation de l'approbation effective sur le NAS cible, avant TP → Importer. Il fournit le ZIP, son fichier SHA-256, le script d'approbation et le corrigé éventuel dans la même livraison, avec les commandes d'exécution. Il ne délègue pas cette étape à Integration-02. Sans confirmation effective, distinguer explicitement « paquet livré, approbation en attente » de « paquet approuvé ». Aucun accès direct au NAS sans autorisation.
 4. C² vérifie le SHA-256 avant la lecture du manifeste. En cas de « Paquet non approuvé ou métadonnées manquantes. », contrôler d'abord cette entrée. Ne modifier ni le ZIP ni l'importateur pour lever le refus. Un registre présent uniquement sur GitHub ne suffit pas : celui du NAS cible est lu.
 
-Procédure PowerShell : [notice RC4](https://github.com/chaoli22000bzh/C2/blob/main/docs/IMPORTATEUR_C2_RC4.md). Le registre reste hors du ZIP. Exemple historique ; ne pas réutiliser cette empreinte pour un autre paquet.
+Le chat fabricant adapte la procédure PowerShell à chaque ZIP exact : [notice RC4](https://github.com/chaoli22000bzh/C2/blob/main/docs/IMPORTATEUR_C2_RC4.md). Le registre reste hors du ZIP. Exemple historique ; ne pas réutiliser cette empreinte pour un autre paquet.
 
 ```json
 {
@@ -219,10 +220,12 @@ Parcours : importation, prévisualisation, préparation, création de séance, a
 - [ ] Limites ZIP respectées ; ZIP final figé et fichier `.zip.sha256` séparé livré avec le nom exact.
 - [ ] evaluation.json : identités concordantes, listes non vides et sans doublon, une partie par activité P2 contenant des champs.
 - [ ] Corrigé : toutes les références présentes une seule fois, valeurs non vides, syntaxe et types conformes.
-- [ ] Livraison transmise à Integration-02 ; approbation du ZIP exact confirmée sur le NAS cible avant importation (responsabilité Integration-02, pas du chat auteur).
+- [ ] Script d'approbation spécifique au ZIP livré, commandes prêtes à exécuter et approbation effective confirmée sur le NAS cible avant importation (responsabilité du chat fabricant).
 - [ ] Confidentialité : aucun accès élève aux données privées, même par URL directe.
 
 ## 13. Statut et réserves
 Source technique : C2-RC3-Contrat-Atelier-TP(2).md, transmis par Integration-02. Les structures précédemment proposées sont remplacées par celles de ce contrat. Les associations du paquet de référence 2.0.3 restent à valider pédagogiquement. Les contrôles locaux ne valent pas recette NAS. Le texte intégral V1.4 n’a pas été réaudité. Le superviseur a validé la V1.0.1 puis les trois évolutions V1.0.2 pour toutes les familles et autorisé leur publication après contrôle documentaire ciblé. Aucune modification du référentiel V1.4 nécessaire. La V1.0.3 actualise les références à Outlook 30.1.3. La V1.0.4 explicite la procédure d'approbation existante, sans évolution de l'importateur, des composants ou des contrats P2/H1 ; aucun rejeu.
 
 La V1.0.5 intègre exclusivement A06 du [référentiel C² V1.5, §3.3 et §8](https://github.com/chaoli22000bzh/C2/blob/main/docs/REFERENTIEL_UNIQUE_TP_C2.md). Évolution documentaire uniquement : aucun développement, aucune modification P2/H1, aucun rejeu de recette. La conformité opérationnelle A06 reste à démontrer lors d’une recette ciblée ultérieure ; conserver les preuves acquises.
+
+La V1.0.6 transfère au chat fabricant la préparation et le suivi de l’approbation du ZIP exact. Évolution documentaire uniquement ; importateur, composants, contrats P2/H1 et versions historiques inchangés. Aucun rejeu de recette.
