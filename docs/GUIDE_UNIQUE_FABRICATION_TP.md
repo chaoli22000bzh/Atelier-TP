@@ -7,9 +7,11 @@ Atelier-TP produit le scénario, les champs P2, les associations pédagogiques, 
 
 ### TP R2 et D3 utilisant le parc R2D3
 
-Pour concevoir une mission sur C² de développement en V29.7, consulter la [matrice technique commune V1.6](https://github.com/chaoli22000bzh/C2/blob/main/docs/MATRICE_TECHNIQUE_R2_D3_V1.6.md). Pour chaque geste évalué, indiquer le code du critère, le rôle, la cible, le champ de preuve et un contre-exemple. Tester à l’écran les gestes marqués « Moteur ». Une preuve absente ou incohérente nécessite une revue manuelle.
+Pour concevoir une mission sur C² de développement en V29.8, consulter la [matrice technique commune V1.7](https://github.com/chaoli22000bzh/C2/blob/main/docs/MATRICE_TECHNIQUE_R2_D3_V1.7.md). Pour chaque geste évalué, indiquer le code du critère, le rôle, la cible, le champ de preuve et un contre-exemple. Tester à l’écran les gestes marqués « Moteur ». Une preuve absente ou incohérente nécessite une revue manuelle.
 
-La V29.7 est installée. La notation reste à valider en séance réelle sur une copie d’essai avec reprise, remise, export pseudonymisé et retour des notes. La V1.3 concerne les anciennes copies V29.4.2.
+La V29.8 est installée. La notation reste à valider en séance réelle sur une copie d’essai avec reprise, remise, export pseudonymisé et retour des notes. La V1.3 concerne les anciennes copies V29.4.2. La [V1.6](https://github.com/chaoli22000bzh/C2/blob/main/docs/MATRICE_TECHNIQUE_R2_D3_V1.6.md) reste disponible pour les copies V29.7.
+
+Avec CyberNet 1.0.3, vérifier le rôle et l’état initial du parc embarqué dans chaque TP. Pour P17, utiliser uniquement les fiches ordinaires du service `TP-P17`. Pour N13c et I17, prévoir respectivement les champs texte P2 `n13c` et `i17` si une interprétation ou un diagnostic est demandé. Vérifier le sens de la réponse même si `ecrit_a_verifier` est présent. I23 couvre les rôles administrateur machine ou domaine. Les GPO et délégations avancées restent hors barème.
 
 ## 2. Livrables
 ```text
